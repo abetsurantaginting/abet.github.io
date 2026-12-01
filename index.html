@@ -1,8 +1,530 @@
-<!DOCTYPE html> <html lang="id"> <head> <meta charset="UTF-8"> <meta name="viewport" 
-    content="width=device-width, initial-scale=1.0"> <title>CV Abet Suranta 
-    Ginting</title>
-</head> <body> <h1>Abet Suranta Ginting</h1> <h2>Student of Computer and Network 
-    Engineering</h2> <p>Selamat datang di website CV pribadi saya.</p> <p>SMK Bina 
-    Mandiri Multimedia</p> <p>Jurusan Teknik Komputer dan Jaringan</p>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abet Suranta Ginting | Portfolio Network &amp; Linux</title>
+<meta name="description" content="Portfolio dan CV Abet Suranta Ginting, siswa Teknik Komputer dan Jaringan SMK Bina Mandiri Multimedia. Fokus pada network engineering, Linux system administration, dan infrastruktur IT.">
+<meta name="author" content="Abet Suranta Ginting">
+<meta name="theme-color" content="#050b1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abet Suranta Ginting | Portfolio Network &amp; Linux">
+<meta property="og:description" content="Siswa TKJ dengan fokus pada jaringan komputer, Linux Debian, dan infrastruktur IT.">
+<meta property="og:image" content="profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Abet Suranta Ginting","jobTitle":"Student, IT Enthusiast","alumniOf":"SMK Bina Mandiri Multimedia","knowsAbout":["Network Engineering","Linux System Administration","IT Infrastructure","MikroTik","Cisco Networking"]}
+</script>
+<style>
+:root{
+  --bg:#050b1a; --bg2:#08122a; --ink:#e6edf8; --mute:#8fa0bd;
+  --blue:#2f7bff; --cyan:#35d4ee; --line:rgba(120,160,255,.16);
+  --glass:rgba(14,26,56,.55);
+  --display:'Sora','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-weight:300;line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 600px at 85% -10%,rgba(47,123,255,.22),transparent 60%),
+  radial-gradient(700px 500px at -10% 40%,rgba(53,212,238,.10),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2))}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+section{padding:120px 0;position:relative}
+h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.sub{color:var(--mute);max-width:56ch}
+.tag{font-family:var(--mono);font-size:.78rem;color:var(--cyan);display:inline-block;margin-bottom:14px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* progress + nav */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:200}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(5,11,26,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;letter-spacing:-.02em}
+.logo b{color:var(--cyan);font-weight:800}
+.links{display:flex;gap:28px;list-style:none;font-size:.9rem}
+.links a{color:var(--mute);padding:6px 0;position:relative;transition:color .25s}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--cyan);transition:width .3s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a:hover::after,.links a.on::after{width:100%}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:10px;cursor:pointer;font-size:1.1rem}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hello{font-family:var(--mono);font-size:.85rem;color:var(--cyan);margin-bottom:18px}
+h1{font-size:clamp(2.8rem,8.4vw,6.6rem);font-weight:800;line-height:.95;letter-spacing:-.045em}
+h1 span{display:block}
+h1 .o{color:transparent;-webkit-text-stroke:1.5px rgba(230,237,248,.55)}
+.typing{margin-top:26px;font-size:clamp(1.05rem,2.2vw,1.5rem);min-height:2.2em;color:var(--cyan);font-weight:400}
+.typing::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--cyan);margin-left:4px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{margin-top:14px;color:var(--mute);max-width:54ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{font:inherit;font-weight:600;font-size:.95rem;padding:14px 26px;border-radius:12px;border:1px solid var(--line);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;color:var(--ink);background:transparent}
+.btn.main{background:linear-gradient(135deg,var(--blue),#1d9bd6);border-color:transparent;box-shadow:0 10px 30px rgba(47,123,255,.3)}
+.btn:hover{transform:translateY(-3px)}
+.btn.main:hover{box-shadow:0 16px 38px rgba(47,123,255,.45)}
+.btn.ghost:hover{background:rgba(53,212,238,.08);border-color:var(--cyan)}
+
+/* photo frame */
+.frame-col{display:flex;justify-content:center;transform:translateY(20px)}
+.frame{position:relative;width:min(380px,82vw);aspect-ratio:4/5}
+.frame .ph{position:absolute;inset:14px;overflow:hidden;background:linear-gradient(160deg,#0c1d44,#06102a);
+  clip-path:polygon(0 0,86% 0,100% 12%,100% 100%,14% 100%,0 88%)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(1.03)}
+.frame .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(5,11,26,.55));pointer-events:none}
+.fallback{position:absolute;inset:0;display:none;place-items:center;font-size:5rem;font-weight:800;color:rgba(53,212,238,.5)}
+.frame.noimg .fallback{display:grid}
+.corner{position:absolute;width:44px;height:44px;border:2px solid var(--cyan)}
+.c1{top:0;left:0;border-right:0;border-bottom:0}
+.c2{bottom:0;right:0;border-left:0;border-top:0}
+.ring{position:absolute;inset:-26px;border:1px dashed rgba(47,123,255,.4);border-radius:50%;animation:spin 40s linear infinite}
+.ring::before{content:"";position:absolute;top:8%;left:50%;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;font-family:var(--mono);font-size:.72rem;padding:8px 12px;border-radius:10px}
+.chip i{display:inline-block;width:7px;height:7px;background:#3ddc97;border-radius:50%;margin-right:7px}
+.chip.a{bottom:-14px;left:-26px}
+.chip.b{top:22px;right:-22px;color:var(--cyan)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:1px solid var(--mute);border-radius:12px;opacity:.6}
+.scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.about-grid p{color:var(--mute);margin-top:18px}
+.about-grid p strong{color:var(--ink);font-weight:600}
+.focus{display:grid;gap:14px;margin-top:22px}
+.focus .glass{padding:20px 22px;transition:transform .3s,border-color .3s}
+.focus .glass:hover{transform:translateX(-6px);border-color:rgba(53,212,238,.5)}
+.focus h3{font-size:1rem;font-weight:600}
+.focus p{font-size:.88rem;margin-top:4px}
+
+/* timeline */
+.timeline{position:relative;margin-top:50px;padding-left:34px;max-width:760px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--cyan),var(--blue),transparent)}
+.tl{position:relative;padding:24px 28px;margin-bottom:22px}
+.tl::before{content:"";position:absolute;left:-34px;top:30px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 0 5px rgba(53,212,238,.12)}
+.tl .when{font-family:var(--mono);font-size:.78rem;color:var(--cyan)}
+.tl h3{font-size:1.2rem;font-weight:600;margin:4px 0}
+.tl p{color:var(--mute);font-size:.92rem}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;margin-top:50px}
+.skill{padding:18px 22px}
+.skill .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.skill h3{font-size:.98rem;font-weight:600}
+.skill .lv{font-family:var(--mono);font-size:.74rem;color:var(--cyan)}
+.track{height:6px;border-radius:6px;background:rgba(120,160,255,.14);overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.note{margin-top:26px;font-size:.85rem;color:var(--mute)}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:50px}
+.card{grid-column:span 2;position:relative;padding:28px;overflow:hidden;transition:transform .3s ease,border-color .3s;display:flex;flex-direction:column}
+.card:nth-child(1),.card:nth-child(2){grid-column:span 3}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(53,212,238,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-8px);border-color:rgba(53,212,238,.55)}
+.card:hover::before{opacity:1}
+.card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(47,123,255,.15);border:1px solid var(--line);margin-bottom:18px;color:var(--cyan)}
+.card .ico svg{width:24px;height:24px}
+.card h3{font-size:1.15rem;font-weight:600;line-height:1.35;margin-bottom:8px}
+.card p{color:var(--mute);font-size:.92rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+.status{margin-top:16px;font-size:.78rem;color:var(--mute);font-style:italic}
+
+/* experience */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.exp{padding:30px;border-style:dashed}
+.exp h3{font-size:1.1rem;font-weight:600;margin-bottom:14px}
+.exp dl{display:grid;grid-template-columns:90px 1fr;gap:8px 12px;font-size:.9rem}
+.exp dt{color:var(--cyan);font-family:var(--mono);font-size:.75rem;padding-top:3px}
+.exp dd{color:var(--mute)}
+.edit-hint{margin-top:18px;font-size:.8rem;color:var(--mute)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.ct{padding:26px;display:block;transition:transform .3s,border-color .3s}
+.ct h3{font-size:1rem;font-weight:600;margin-top:12px}
+.ct span{display:block;color:var(--mute);font-size:.85rem;margin-top:4px;word-break:break-all}
+.ct svg{width:26px;height:26px;color:var(--cyan)}
+a.ct:hover{transform:translateY(-6px);border-color:rgba(53,212,238,.55)}
+div.ct{opacity:.6;border-style:dashed}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:.85rem;text-align:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* responsive */
+@media(max-width:900px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .frame-col{order:-1;transform:none;margin-bottom:20px}
+  .skill-grid,.exp-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .card,.card:nth-child(1),.card:nth-child(2){grid-column:span 1}
+  .card:last-child{grid-column:span 2}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  section{padding:90px 0}
+  .burger{display:block}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,11,26,.96);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .4s}
+  .links.open{max-height:420px}
+  .links a{display:block;padding:14px 5%}
+  .chip.a{left:0}.chip.b{right:0}
+}
+@media(max-width:560px){
+  .proj-grid,.contact-grid{grid-template-columns:1fr}
+  .card:last-child{grid-column:span 1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  .rv{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#hero" class="logo">welcome<b></b>To My CV</a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+    <ul class="links" id="links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#education">Pendidikan</a></li>
+      <li><a href="#skills">Keahlian</a></li>
+      <li><a href="#projects">Proyek</a></li>
+      <li><a href="#experience">Pengalaman</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">// siswa TKJ &middot; SMK Bina Mandiri Multimedia</p>
+      <h1><span>ABET</span><span class="o">SURANTA</span><span>GINTING</span></h1>
+      <div class="typing" id="typing" aria-live="polite"></div>
+      <p class="lead">Siswa Teknik Komputer dan Jaringan yang sedang membangun fondasi di jaringan komputer, administrasi Linux, dan infrastruktur IT melalui praktik langsung.</p>
+      <div class="cta">
+        <a class="btn main" href="#projects">Explore Portfolio</a>
+        <button class="btn ghost" id="dl" type="button">Download CV</button>
+      </div>
+    </div>
+    <div class="frame-col">
+      <div class="frame" id="frame" data-speed="0.06">
+        <div class="ring"></div>
+        <div class="ph">
+          <img src="profile-abet.jpeg" alt="Foto profil Abet Suranta Ginting" id="photo" width="380" height="475">
+          <div class="fallback" aria-hidden="true">ASG</div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span>
+        <span class="chip glass b">Debian &middot; MikroTik &middot; Cisco</span>
+        <span class="chip glass a"><i></i>Terbuka untuk belajar &amp; PKL</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <span class="tag">tentang saya</span>
+      <h2>Belajar jaringan dengan cara membangunnya.</h2>
+      <p>Saya <strong>Abet Suranta Ginting</strong>, siswa jurusan Teknik Komputer dan Jaringan di SMK Bina Mandiri Multimedia. Ketertarikan saya pada teknologi informasi tumbuh dari rasa ingin tahu tentang bagaimana data berpindah dari satu perangkat ke perangkat lain, dan bagaimana layanan seperti DNS dan web server bekerja di belakang layar.</p>
+      <p>Saat ini saya fokus mempelajari jaringan komputer dan infrastruktur IT: mulai dari pengalamatan IP, konfigurasi router, sampai menjalankan layanan di server Linux. Saya masih dalam tahap belajar, dan setiap praktik menjadi bahan untuk memperbaiki pemahaman.</p>
+    </div>
+    <div class="focus">
+      <div class="glass rv" style="--d:.1s"><h3>Network Engineering</h3><p>Topologi, routing dasar, subnetting, dan konfigurasi perangkat jaringan.</p></div>
+      <div class="glass rv" style="--d:.2s"><h3>Linux System Administration</h3><p>Debian, layanan jaringan, dan pengelolaan server melalui command line.</p></div>
+      <div class="glass rv" style="--d:.3s"><h3>IT Infrastructure</h3><p>Merancang skema jaringan dan memahami bagaimana layanan saling terhubung.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="rv"><span class="tag">pendidikan</span><h2>Jalur belajar formal.</h2><p class="sub">Pendidikan menengah kejuruan dengan kurikulum jaringan dan sistem komputer.</p></div>
+    <div class="timeline">
+      <!-- Edit tahun di bawah ini. Salin blok .tl untuk menambah jenjang. -->
+      <div class="tl glass rv">
+        <span class="when">[Tahun masuk] &ndash; sekarang</span>
+        <h3>SMK Bina Mandiri Multimedia</h3>
+        <p>Jurusan Teknik Komputer dan Jaringan (TKJ). Mempelajari jaringan komputer, administrasi server Linux, dan dasar pemrograman web.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="rv"><span class="tag">keahlian teknis</span><h2>Apa yang sedang saya kuasai.</h2><p class="sub">Persentase adalah perkiraan tingkat pemahaman saya saat ini, bukan hasil ujian atau sertifikasi.</p></div>
+    <!-- Ubah angka data-level (0-100) dan teks .lv sesuai kemampuan -->
+    <div class="skill-grid">
+      <div class="skill glass rv" data-level="65"><div class="row"><h3>MikroTik</h3><span class="lv">Dasar &ndash; menengah</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="skill glass rv" data-level="60" style="--d:.05s"><div class="row"><h3>Cisco Networking</h3><span class="lv">Dasar &ndash; menengah</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="skill glass rv" data-level="65" style="--d:.1s"><div class="row"><h3>Linux Debian</h3><span class="lv">Dasar &ndash; menengah</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="skill glass rv" data-level="70" style="--d:.15s"><div class="row"><h3>TCP/IP</h3><span class="lv">Menengah</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="skill glass rv" data-level="68" style="--d:.2s"><div class="row"><h3>Subnetting &amp; VLSM</h3><span class="lv">Menengah</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="skill glass rv" data-level="62" style="--d:.25s"><div class="row"><h3>DHCP, DNS, Apache Web Server</h3><span class="lv">Dasar &ndash; menengah</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="skill glass rv" data-level="55" style="--d:.3s"><div class="row"><h3>HTML, CSS, JavaScript</h3><span class="lv">Dasar</span></div><div class="track"><div class="fill"></div></div></div>
+    </div>
+    <p class="note rv">Belum ada sertifikasi resmi yang diklaim. Daftar ini mencerminkan materi yang dipelajari dan dipraktikkan di sekolah dan secara mandiri.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="rv"><span class="tag">proyek</span><h2>Praktik yang sudah saya kerjakan.</h2><p class="sub">Proyek pembelajaran di bidang jaringan, Linux, dan elektronika. Dokumentasi lengkap akan ditambahkan.</p></div>
+    <!-- Untuk menambah tombol dokumentasi, tambahkan: <a class="btn ghost" href="URL" target="_blank" rel="noopener">Lihat dokumentasi</a> di dalam .card -->
+    <div class="proj-grid">
+      <article class="card glass rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>Instalasi dan konfigurasi DNS Server Debian</h3>
+        <p>Memasang layanan DNS pada Debian, membuat zona domain, lalu menguji resolusi nama dari komputer klien di jaringan lokal.</p>
+        <div class="tags"><span>Debian</span><span>DNS</span><span>Linux CLI</span></div>
+        <p class="status">Proyek pembelajaran &middot; dokumentasi menyusul</p>
+      </article>
+      <article class="card glass rv" style="--d:.1s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+        <h3>Apache Web Server</h3>
+        <p>Instalasi Apache pada server Linux dan menayangkan halaman web sederhana yang dapat diakses dari perangkat lain dalam satu jaringan.</p>
+        <div class="tags"><span>Apache</span><span>Linux</span><span>HTML</span></div>
+        <p class="status">Proyek pembelajaran &middot; dokumentasi menyusul</p>
+      </article>
+      <article class="card glass rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 4.5M12 11.5l6 4.5"/></svg></div>
+        <h3>Cisco Packet Tracer Network Topology</h3>
+        <p>Membuat topologi jaringan di Packet Tracer, mengatur alamat IP perangkat, dan memeriksa konektivitas antar segmen jaringan.</p>
+        <div class="tags"><span>Packet Tracer</span><span>Cisco</span><span>IP Addressing</span></div>
+        <p class="status">Proyek pembelajaran &middot; berkas topologi menyusul</p>
+      </article>
+      <article class="card glass rv" style="--d:.1s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 20a4 4 0 1 1 4-4"/><circle cx="12" cy="16" r="1"/><path d="M12 16l6-6"/></svg></div>
+        <h3>Arduino Ultrasonic Radar</h3>
+        <p>Rangkaian Arduino dengan sensor ultrasonik untuk mendeteksi jarak objek, dipelajari sebagai pengantar elektronika dan pemrograman mikrokontroler.</p>
+        <div class="tags"><span>Arduino</span><span>Sensor ultrasonik</span><span>C/C++</span></div>
+        <p class="status">Proyek pembelajaran &middot; dokumentasi menyusul</p>
+      </article>
+      <article class="card glass rv" style="--d:.2s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div>
+        <h3>Network Infrastructure Design</h3>
+        <p>Merancang skema infrastruktur jaringan: pembagian segmen IP dengan subnetting dan VLSM, serta penempatan perangkat dan layanan.</p>
+        <div class="tags"><span>Subnetting</span><span>VLSM</span><span>Perancangan</span></div>
+        <p class="status">Proyek pembelajaran &middot; dokumentasi menyusul</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="rv"><span class="tag">pengalaman</span><h2>PKL dan organisasi.</h2><p class="sub">Bagian ini masih kosong dan siap diisi dengan pengalaman yang sebenarnya.</p></div>
+    <div class="exp-grid">
+      <div class="exp glass rv">
+        <h3>Pengalaman PKL</h3>
+        <dl>
+          <dt>Instansi</dt><dd>[Nama perusahaan / instansi PKL]</dd>
+          <dt>Periode</dt><dd>[Bulan tahun &ndash; bulan tahun]</dd>
+          <dt>Peran</dt><dd>[Posisi, misalnya Siswa PKL Jaringan]</dd>
+          <dt>Aktivitas</dt><dd>[Tuliskan tugas dan hal yang dipelajari]</dd>
+        </dl>
+        <p class="edit-hint">Ganti teks dalam kurung siku di bagian EXPERIENCE pada index.html.</p>
+      </div>
+      <div class="exp glass rv" style="--d:.1s">
+        <h3>Pengalaman organisasi</h3>
+        <dl>
+          <dt>Organisasi</dt><dd>[Nama organisasi / ekstrakurikuler]</dd>
+          <dt>Periode</dt><dd>[Bulan tahun &ndash; bulan tahun]</dd>
+          <dt>Peran</dt><dd>[Jabatan atau posisi]</dd>
+          <dt>Kegiatan</dt><dd>[Tuliskan kontribusi dan kegiatan]</dd>
+        </dl>
+        <p class="edit-hint">Salin blok .exp untuk menambah pengalaman lain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="rv"><span class="tag">kontak</span><h2>Mari terhubung.</h2><p class="sub">Isi data kontak di bagian CONFIG pada script di bawah. Kartu yang belum diisi tidak akan menjadi tautan.</p></div>
+    <div class="contact-grid" id="contactGrid"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="yr">2026</span> Abet Suranta Ginting. All rights reserved.</div></footer>
+
+<script>
+/* ===== CONFIG: isi dengan data asli. Biarkan "" jika belum ada ===== */
+const CONFIG = {
+  email:     "",  // contoh: "nama@gmail.com"
+  github:    "",  // contoh: "https://github.com/username"
+  linkedin:  "",  // contoh: "https://www.linkedin.com/in/username"
+  instagram: ""   // contoh: "https://www.instagram.com/username"
+};
+const ROLES = ["Network Enthusiast","Linux Learner","IT Infrastructure Enthusiast"];
+
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent = new Date().getFullYear();
+
+/* Foto fallback */
+const photo = $('#photo');
+photo.addEventListener('error',()=>{photo.style.display='none';$('#frame').classList.add('noimg')});
+
+/* Nav */
+const nav=$('#nav'),burger=$('#burger'),links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+$$('a',links).forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+/* Scroll: progress, nav, parallax */
+const bar=$('#bar'),parallax=$$('[data-speed]');
+let ticking=false;
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?y/h*100:0)+'%';
+  nav.classList.toggle('solid',y>30);
+  if(!reduce&&innerWidth>900) parallax.forEach(el=>{el.style.transform=`translateY(${-y*el.dataset.speed}px)`});
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+/* Active link */
+const secs=$$('main section');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)$$('a',links).forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+/* Reveal + skill bars */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  const lv=e.target.dataset.level;
+  if(lv)setTimeout(()=>{$('.fill',e.target).style.width=lv+'%'},250);
+  io.unobserve(e.target);
+}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* Typing */
+(function(){
+  const el=$('#typing');
+  if(reduce){el.textContent=ROLES.join(', ');return}
+  let i=0,j=0,del=false;
+  (function tick(){
+    const w=ROLES[i];
+    el.textContent=w.slice(0,j);
+    if(!del&&j<w.length){j++;setTimeout(tick,75)}
+    else if(!del){del=true;setTimeout(tick,1500)}
+    else if(j>0){j--;setTimeout(tick,35)}
+    else{del=false;i=(i+1)%ROLES.length;setTimeout(tick,350)}
+  })();
+})();
+
+/* Spotlight pada kartu proyek */
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+  c.style.setProperty('--my',(e.clientY-r.top)+'px');
+}));
+
+/* Kontak: hanya jadi tautan jika sudah diisi */
+(function(){
+  const ico={
+    email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    github:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.2c0-1 .1-1.5-.5-2.1 2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.700 11.700 0 0 0-6.200 0C6.600 3.900 5.600 4.200 5.600 4.200a4.300 4.300 0 0 0-.1 3.200A4.600 4.600 0 0 0 4.200 10.600c0 4.600 2.800 5.700 5.500 6-.6.600-.6 1.200-.5 2.100V21"/></svg>',
+    linkedin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
+    instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></svg>'
+  };
+  const names={email:'Email',github:'GitHub',linkedin:'LinkedIn',instagram:'Instagram'};
+  const grid=$('#contactGrid');
+  Object.keys(names).forEach((k,n)=>{
+    const v=(CONFIG[k]||'').trim();
+    const el=document.createElement(v?'a':'div');
+    el.className='ct glass rv';
+    el.style.setProperty('--d',(n*.08)+'s');
+    if(v){
+      el.href=k==='email'?'mailto:'+v:v;
+      if(k!=='email'){el.target='_blank';el.rel='noopener noreferrer'}
+    }
+    el.innerHTML=ico[k]+'<h3>'+names[k]+'</h3><span>'+(v?v.replace(/^https?:\/\/(www\.)?/,''):'Belum diisi')+'</span>';
+    grid.appendChild(el);io.observe(el);
+  });
+})();
+
+/* Download CV: membuat halaman CV dari data situs, lalu dibuka untuk Cetak / Simpan sebagai PDF */
+$('#dl').addEventListener('click',()=>{
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const skills=$$('.skill').map(s=>`<li>${esc($('h3',s).textContent)} <em>(${esc($('.lv',s).textContent)})</em></li>`).join('');
+  const projects=$$('.card').map(c=>`<li><b>${esc($('h3',c).textContent)}</b><br>${esc($('p',c).textContent)}</li>`).join('');
+  const contacts=Object.keys(CONFIG).filter(k=>CONFIG[k]).map(k=>`<li>${k}: ${esc(CONFIG[k])}</li>`).join('');
+  const w=window.open('','_blank');
+  if(!w){alert('Pop-up diblokir browser. Izinkan pop-up untuk situs ini, lalu klik Download CV lagi.');return}
+  w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>CV - Abet Suranta Ginting</title>
+  <style>body{font:14px/1.6 Arial,sans-serif;color:#111;max-width:760px;margin:30px auto;padding:0 20px}
+  h1{margin:0;font-size:28px;color:#0b3a8f}h2{font-size:15px;border-bottom:2px solid #2f7bff;padding-bottom:3px;margin-top:24px;color:#0b3a8f}
+  ul{padding-left:18px}li{margin-bottom:6px}.s{color:#555}</style></head><body>
+  <h1>Abet Suranta Ginting</h1><div class="s">Student / IT Enthusiast &middot; Network Engineering, Linux System Administration, IT Infrastructure</div>
+  ${contacts?'<ul>'+contacts+'</ul>':''}
+  <h2>Pendidikan</h2><p><b>SMK Bina Mandiri Multimedia</b><br>Jurusan Teknik Komputer dan Jaringan</p>
+  <h2>Keahlian Teknis</h2><ul>${skills}</ul>
+  <h2>Proyek</h2><ul>${projects}</ul>
+  <script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`);
+  w.document.close();
+});
+
+/* Partikel latar */
+(function(){
+  if(reduce)return;
+  const cv=$('#bg'),cx=cv.getContext('2d');
+  let W,H,pts=[];
+  function size(){
+    const d=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    const n=Math.min(70,Math.floor(W*H/22000));
+    pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.5}));
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      cx.fillStyle='rgba(53,212,238,.55)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<16000){cx.strokeStyle='rgba(47,123,255,'+(.22*(1-d/16000))+')';cx.lineWidth=.7;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  size();draw();
+  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(size,200)});
+})();
+</script>
 </body>
 </html>
