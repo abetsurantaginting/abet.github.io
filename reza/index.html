@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reza Ananda Wijaya — CV Teknik Komputer dan Jaringan</title>
+<style>
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{
+  --bg:#0e0720; --tx:#f4efff; --mut:#b9acd9;
+  --v:#8b5cf6; --pk:#ec4899; --or:#fb923c; --cy:#22d3ee;
+  --glass:rgba(255,255,255,.07); --gb:rgba(255,255,255,.16);
+  --grad:linear-gradient(110deg,var(--cy),var(--v),var(--pk),var(--or),var(--cy));
+  --font:'Segoe UI',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);line-height:1.65;overflow-x:hidden}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+h1,h2,h3{line-height:1.1}
+section{scroll-margin-top:90px}
+
+/* AURORA */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(circle at 50% 0,#1d0f45,var(--bg) 60%)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite}
+.aurora i:nth-child(1){width:46vmax;height:46vmax;background:var(--v);left:-12vmax;top:-12vmax}
+.aurora i:nth-child(2){width:38vmax;height:38vmax;background:var(--pk);right:-10vmax;top:18vh;animation-delay:-6s}
+.aurora i:nth-child(3){width:34vmax;height:34vmax;background:var(--or);left:25vw;bottom:-18vmax;animation-delay:-11s;opacity:.4}
+.aurora i:nth-child(4){width:26vmax;height:26vmax;background:var(--cy);right:30vw;top:-8vmax;animation-delay:-3s;opacity:.35}
+@keyframes drift{33%{transform:translate(8vw,6vh) scale(1.15)}66%{transform:translate(-6vw,10vh) scale(.9)}}
+
+/* NAV */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width:max-content;max-width:96%}
+nav ul{display:flex;gap:2px;list-style:none;padding:6px;border-radius:99px;background:rgba(20,10,45,.55);backdrop-filter:blur(16px);border:1px solid var(--gb);overflow-x:auto}
+nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--mut);font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:99px;transition:.25s}
+nav a:hover{color:#fff;background:linear-gradient(120deg,var(--v),var(--pk))}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 0 40px}
+.orbit{--r:175px;position:relative;width:380px;height:380px;margin:0 auto 26px;animation:spin 34s linear infinite}
+.chip{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;transform:rotate(var(--a)) translateX(var(--r))}
+.chip .u{transform:rotate(calc(var(--a)*-1))}
+.chip .v{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;font-size:.7rem;font-weight:800;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(8px);box-shadow:0 8px 24px -8px rgba(139,92,246,.7);animation:spin 34s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px;border-radius:50%;padding:6px;background:var(--grad);background-size:300% 100%;animation:spin 34s linear infinite reverse,flow 6s linear infinite;box-shadow:0 0 70px -6px rgba(236,72,153,.7)}
+@keyframes flow{to{background-position:300% 0}}
+.photo .in{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#2a1560,#120a2a);display:grid;place-items:center;font-size:3.6rem;font-weight:900;color:rgba(255,255,255,.85)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hello{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:var(--mut);padding:6px 18px;border-radius:99px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(10px)}
+.hello b{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade80;animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+h1{margin:18px 0 6px;font-size:clamp(2.6rem,8vw,5.6rem);font-weight:900;letter-spacing:-.03em;background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite,rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+.typed{font-size:clamp(1.05rem,2.6vw,1.45rem);color:var(--mut);font-weight:500;margin-bottom:14px}
+.typed span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:3px solid var(--pk);width:0;animation:type 5s steps(30) .6s infinite alternate,caret .7s step-end infinite}
+@keyframes type{to{width:30ch}}
+@keyframes caret{50%{border-color:transparent}}
+.lead{max-width:58ch;margin:0 auto;color:var(--mut)}
+.cta{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 30px;border-radius:99px;color:#fff;transition:.3s}
+.btn.main{background:linear-gradient(120deg,var(--v),var(--pk),var(--or));background-size:200% 100%;box-shadow:0 12px 34px -10px rgba(236,72,153,.8)}
+.btn.main:hover{background-position:100% 0;transform:translateY(-4px) scale(1.04)}
+.btn.ghost{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(10px)}
+.btn.ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-4px)}
+.scroll{margin-top:44px;font-size:.8rem;color:var(--mut);letter-spacing:.2em}
+.scroll i{display:block;width:22px;height:36px;margin:8px auto 0;border:2px solid var(--gb);border-radius:14px;position:relative}
+.scroll i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--cy);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+/* GLASS */
+.glass{background:var(--glass);border:1px solid var(--gb);border-radius:26px;padding:26px;backdrop-filter:blur(18px);box-shadow:0 20px 50px -30px rgba(0,0,0,.8);transition:.35s;position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-120%);transition:0s;pointer-events:none}
+.glass:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.34)}
+.glass:hover::before{transform:translateX(120%);transition:.9s}
+
+/* SECTION */
+section{padding:80px 0 6px}
+.sh{text-align:center;margin-bottom:36px}
+.sh small{display:inline-block;font-weight:800;letter-spacing:.2em;font-size:.75rem;color:var(--cy);margin-bottom:8px}
+.sh h2{font-size:clamp(1.9rem,4.8vw,3rem);font-weight:900;letter-spacing:-.02em}
+.sh p{color:var(--mut);max-width:52ch;margin:10px auto 0}
+.grad{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.b1{grid-column:span 4}.b2{grid-column:span 2}
+.bento p+p{margin-top:12px}
+.bento p{color:var(--mut)}
+.stat{text-align:center;display:grid;align-content:center}
+.stat b{font-size:2.6rem;font-weight:900;background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+.stat span{color:var(--mut);font-size:.88rem}
+.b3,.b4,.b5{grid-column:span 2}
+.facts{grid-column:span 6;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:20px 26px}
+.facts div{font-size:.9rem}
+.facts small{display:block;color:var(--cy);font-size:.7rem;letter-spacing:.14em;font-weight:700}
+
+/* SKILL RINGS */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rg{text-align:center;padding:22px 12px}
+.ring{--p:var(--t);--c:var(--v);position:relative;width:104px;height:104px;margin:0 auto 12px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.1) 0);animation:fillring 2s cubic-bezier(.2,.8,.2,1) both;display:grid;place-items:center;filter:drop-shadow(0 0 12px var(--c))}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#1a0f3a}
+.ring b{position:relative;font-size:1.3rem;font-weight:800}
+@keyframes fillring{from{--p:0}}
+.rg:nth-child(4n+2) .ring{--c:var(--pk)}.rg:nth-child(4n+3) .ring{--c:var(--or)}.rg:nth-child(4n) .ring{--c:var(--cy)}
+.rg h3{font-size:.95rem;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.cols h3{font-size:1.1rem;margin-bottom:10px;background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.cols ul{list-style:none;color:var(--mut);font-size:.95rem}
+.cols li{padding:4px 0 4px 22px;position:relative}
+.cols li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--pk);box-shadow:0 0 10px var(--pk)}
+
+/* TOOLS */
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tools span{padding:8px 20px;border-radius:99px;background:var(--glass);border:1px solid var(--gb);font-weight:600;font-size:.9rem;animation:bob 4s ease-in-out infinite;transition:.25s}
+.tools span:nth-child(2n){animation-delay:-1.3s}.tools span:nth-child(3n){animation-delay:-2.6s}
+.tools span:hover{background:linear-gradient(120deg,var(--v),var(--pk));border-color:transparent}
+@keyframes bob{50%{transform:translateY(-7px)}}
+
+/* PENDIDIKAN */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps .glass{counter-increment:s}
+.steps .glass::after{content:"0" counter(s);position:absolute;right:18px;top:6px;font-size:4.2rem;font-weight:900;color:rgba(255,255,255,.07)}
+.steps time{font-size:.82rem;font-weight:700;color:var(--or)}
+.steps h3{margin:6px 0;font-size:1.1rem}
+.steps p{color:var(--mut);font-size:.94rem}
+
+/* PROYEK */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pj{padding:0;background:none;border:0;backdrop-filter:none;overflow:visible}
+.pj .gb{border-radius:26px;padding:2px;background:var(--grad);background-size:300% 100%;animation:flow 6s linear infinite;height:100%}
+.pj .in{background:#1a0f3a;border-radius:24px;padding:24px;height:100%}
+.pj h3{font-size:1.15rem;margin-bottom:8px}
+.pj p{color:var(--mut);font-size:.95rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips span{font-size:.76rem;font-weight:700;padding:2px 12px;border-radius:99px;background:rgba(139,92,246,.25);border:1px solid rgba(139,92,246,.6)}
+.pj::before{display:none}
+
+.cert{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cert .glass{text-align:center}
+.cert .ic{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--grad);background-size:300% 100%;animation:flow 5s linear infinite;box-shadow:0 0 28px -4px var(--pk)}
+.cert b{display:block}
+.cert small{color:var(--mut)}
+
+/* KONTAK */
+.contact{margin-top:90px;padding:0 0 30px}
+.cbox{text-align:center;padding:56px 26px;border-radius:36px}
+.cbox h2{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;max-width:18ch;margin:0 auto 26px;letter-spacing:-.02em}
+.cl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cl a{text-decoration:none;color:#fff;padding:12px 24px;border-radius:99px;font-weight:700;background:var(--glass);border:1px solid var(--gb);transition:.3s}
+.cl a:first-child{background:linear-gradient(120deg,var(--v),var(--pk),var(--or));border:0}
+.cl a:hover{transform:translateY(-4px);box-shadow:0 12px 30px -10px rgba(236,72,153,.8)}
+.contact small{display:block;text-align:center;margin-top:26px;color:var(--mut)}
+
+@media(max-width:900px){
+  .orbit{--r:138px;width:300px;height:300px}
+  .chip,.chip .v{width:50px;height:50px;font-size:.62rem}.chip{margin:-25px}
+  .photo{width:170px;height:170px;margin:-85px}
+  .bento{grid-template-columns:1fr 1fr}
+  .b1,.facts{grid-column:span 2}.b2,.b3,.b4,.b5{grid-column:span 1}
+  .facts{grid-template-columns:1fr 1fr}
+  .rings{grid-template-columns:repeat(2,1fr)}
+  .cols,.steps,.proj,.cert{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .typed span{width:auto;border:0}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<nav>
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#keahlian">Keahlian</a></li>
+    <li><a href="#pendidikan">Pendidikan</a></li>
+    <li><a href="#proyek">Proyek</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="orbit" aria-hidden="true">
+      <div class="chip" style="--a:0deg"><div class="u"><span class="v">VLAN</span></div></div>
+      <div class="chip" style="--a:60deg"><div class="u"><span class="v">DNS</span></div></div>
+      <div class="chip" style="--a:120deg"><div class="u"><span class="v">Linux</span></div></div>
+      <div class="chip" style="--a:180deg"><div class="u"><span class="v">LAN</span></div></div>
+      <div class="chip" style="--a:240deg"><div class="u"><span class="v">Wi-Fi</span></div></div>
+      <div class="chip" style="--a:300deg"><div class="u"><span class="v">NAT</span></div></div>
+      <div class="photo"><div class="in">RW<img src="profile-reza.jpeg" alt="Foto Reza Ananda Wijaya" onerror="this.style.display='none'"></div></div>
+    </div>
+    <div class="hello"><b></b>Siswa TKJ · terbuka untuk PKL</div>
+    <h1>Reza Ananda Wijaya</h1>
+    <p class="typed"><span>Network &amp; Server Administrator</span></p>
+    <p class="lead">Siswa Teknik Komputer dan Jaringan yang suka membangun jaringan yang stabil, mengelola server Linux, dan memecahkan masalah koneksi dengan tenang dan sistematis.</p>
+    <div class="cta">
+      <a class="btn main" href="#proyek">Lihat Proyek</a>
+      <a class="btn ghost" href="#kontak">Hubungi Saya</a>
+    </div>
+    <div class="scroll">SCROLL<i></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="tentang">
+    <div class="sh"><small>TENTANG</small><h2>Kenalan dulu, <span class="grad">yuk</span></h2><p>Jaringan yang baik lahir dari kabel yang rapi dan konfigurasi yang teliti.</p></div>
+    <div class="bento">
+      <div class="glass b1">
+        <p>Halo, saya Reza Ananda Wijaya, siswa jurusan Teknik Komputer dan Jaringan (TKJ). Saya terbiasa praktik langsung mulai dari merakit PC, menginstal sistem operasi, sampai mengonfigurasi router dan server.</p>
+        <p>Saya teliti, disiplin, dan sabar saat troubleshooting, serta senang bekerja dalam tim. Cita-cita saya menjadi network engineer yang mampu merancang dan mengelola infrastruktur jaringan yang aman.</p>
+      </div>
+      <div class="glass b2 stat"><b>20+</b><span>PC dalam jaringan LAN lab</span></div>
+      <div class="glass b3 stat"><b>10+</b><span>konfigurasi praktik</span></div>
+      <div class="glass b4 stat"><b>3</b><span>proyek jaringan</span></div>
+      <div class="glass b5 stat"><b>100%</b><span>semangat belajar</span></div>
+      <div class="glass facts">
+        <div><small>JURUSAN</small>Teknik Komputer &amp; Jaringan</div>
+        <div><small>KELAS</small>XI TKJ</div>
+        <div><small>MINAT</small>Jaringan &amp; Keamanan</div>
+        <div><small>BAHASA</small>Indonesia, Inggris dasar</div>
+        <div><small>STATUS</small>Mencari tempat PKL</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keahlian">
+    <div class="sh"><small>KEAHLIAN</small><h2>Skill <span class="grad">TKJ</span></h2><p>Tingkat penguasaan berdasarkan praktik di sekolah dan latihan mandiri.</p></div>
+    <div class="rings">
+      <div class="glass rg"><div class="ring" style="--t:90"><b>90%</b></div><h3>Konfigurasi MikroTik</h3></div>
+      <div class="glass rg"><div class="ring" style="--t:88"><b>88%</b></div><h3>Subnetting &amp; IP</h3></div>
+      <div class="glass rg"><div class="ring" style="--t:86"><b>86%</b></div><h3>Cisco Packet Tracer</h3></div>
+      <div class="glass rg"><div class="ring" style="--t:82"><b>82%</b></div><h3>Linux Debian Server</h3></div>
+      <div class="glass rg"><div class="ring" style="--t:87"><b>87%</b></div><h3>Troubleshooting Jaringan</h3></div>
+      <div class="glass rg"><div class="ring" style="--t:93"><b>93%</b></div><h3>Perakitan &amp; Perawatan PC</h3></div>
+      <div class="glass rg"><div class="ring" style="--t:84"><b>84%</b></div><h3>Kabel UTP &amp; Fiber Optik</h3></div>
+      <div class="glass rg"><div class="ring" style="--t:78"><b>78%</b></div><h3>Keamanan Jaringan Dasar</h3></div>
+    </div>
+
+    <div class="cols">
+      <div class="glass"><h3>Jaringan</h3><ul><li>VLAN &amp; routing statis/dinamis</li><li>DHCP, DNS, NAT, firewall</li><li>Hotspot &amp; manajemen bandwidth</li></ul></div>
+      <div class="glass"><h3>Sistem &amp; Server</h3><ul><li>Debian &amp; Windows Server</li><li>Web, FTP, dan mail server</li><li>Virtualisasi (VirtualBox/VMware)</li></ul></div>
+      <div class="glass"><h3>Perangkat Keras</h3><ul><li>Merakit &amp; upgrade komputer</li><li>Crimping kabel straight &amp; cross</li><li>Instalasi access point &amp; CCTV dasar</li></ul></div>
+    </div>
+
+    <div class="tools" style="margin-top:30px">
+      <span>MikroTik RouterOS</span><span>Winbox</span><span>Cisco Packet Tracer</span><span>Wireshark</span><span>Debian</span><span>Windows Server</span><span>VirtualBox</span><span>Apache</span><span>Bind9 DNS</span><span>FTP Server</span><span>Hotspot</span><span>Firewall</span>
+    </div>
+  </section>
+
+  <section id="pendidikan">
+    <div class="sh"><small>PERJALANAN</small><h2>Pendidikan &amp; <span class="grad">Pengalaman</span></h2><p>Dari dasar komputer sampai konfigurasi jaringan.</p></div>
+    <div class="steps">
+      <div class="glass"><time>2024 – 2025</time><h3>SMK Kelas X</h3><p>Dasar-dasar TKJ: pengenalan perangkat keras, sistem operasi, dan jaringan komputer.</p></div>
+      <div class="glass"><time>2025</time><h3>Praktik Laboratorium Jaringan</h3><p>Merancang topologi, mengatur alamat IP, dan menguji konektivitas antar perangkat di laboratorium sekolah.</p></div>
+      <div class="glass"><time>2025 – Sekarang</time><h3>SMK Jurusan TKJ, Kelas XI</h3><p>Mempelajari administrasi infrastruktur jaringan, administrasi sistem jaringan, dan teknologi layanan jaringan.</p></div>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <div class="sh"><small>PORTOFOLIO</small><h2>Proyek &amp; <span class="grad">Praktik</span></h2><p>Beberapa hasil kerja yang pernah saya selesaikan.</p></div>
+    <div class="proj">
+      <div class="glass pj"><div class="gb"><div class="in"><h3>Jaringan LAN Laboratorium</h3><p>Membangun jaringan lokal 20 PC dengan topologi star, switch terkelola, dan pembagian VLAN per kelompok.</p><div class="chips"><span>VLAN</span><span>Switch</span><span>UTP</span></div></div></div></div>
+      <div class="glass pj"><div class="gb"><div class="in"><h3>Router MikroTik Hotspot</h3><p>Mengatur DHCP, NAT, hotspot login, dan limit bandwidth agar pemakaian internet merata.</p><div class="chips"><span>MikroTik</span><span>Hotspot</span><span>Queue</span></div></div></div></div>
+      <div class="glass pj"><div class="gb"><div class="in"><h3>Web Server Debian</h3><p>Memasang Apache, DNS, dan FTP di Debian sehingga situs dapat diakses lewat nama domain lokal.</p><div class="chips"><span>Debian</span><span>Apache</span><span>DNS</span></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="sertifikat">
+    <div class="sh"><small>SERTIFIKAT</small><h2>Pelatihan &amp; <span class="grad">Sertifikat</span></h2><p>Bukti belajar yang terus bertambah.</p></div>
+    <div class="cert">
+      <div class="glass"><div class="ic">1</div><b>Dasar Jaringan Komputer</b><small>Pelatihan sekolah</small></div>
+      <div class="glass"><div class="ic">2</div><b>MikroTik Basic</b><small>Pelatihan mandiri</small></div>
+      <div class="glass"><div class="ic">3</div><b>Cisco Networking Basics</b><small>Kursus daring</small></div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact wrap" id="kontak">
+  <div class="glass cbox">
+    <h2>Yuk terhubung dan <span class="grad">bangun jaringan</span> bareng!</h2>
+    <div class="cl">
+      <a href="mailto:reza.ananda@email.com">reza.ananda@email.com</a>
+      <a href="https://wa.me/6281234567890">WhatsApp 0812-3456-7890</a>
+      <a href="#top">Ke atas ↑</a>
+    </div>
+  </div>
+  <small>© 2026 Reza Ananda Wijaya — CV Teknik Komputer dan Jaringan</small>
+</footer>
+
+</body>
+</html>
