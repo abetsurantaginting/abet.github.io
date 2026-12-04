@@ -35,7 +35,13 @@ a{color:inherit}
 /* Sidebar */
 aside{position:sticky;top:0;height:100vh;background:var(--panel);color:var(--panel-text);padding:3rem 2rem;display:flex;flex-direction:column;justify-content:space-between}
 .avatar{width:96px;height:96px;border-radius:50%;background:var(--accent);color:var(--panel);display:grid;place-items:center;font:800 2rem var(--sans);margin-bottom:1.5rem}
-.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar{position:relative;overflow:hidden;cursor:pointer;border:0;padding:0}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+.avatar.has-photo img{display:block}
+.avatar.has-photo .ini{display:none}
+.avatar::after{content:"Ganti foto";position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);color:#fff;font:600 .65rem var(--sans);padding:.25rem 0;text-align:center;opacity:0;transition:opacity .2s}
+.avatar:hover::after,.avatar:focus-visible::after{opacity:1}
+@media print{.avatar::after{display:none}}
 aside h1{font:800 2.6rem/1 var(--sans);letter-spacing:-.03em}
 aside h1 span{display:block}
 .role{margin-top:1rem;font-style:italic;opacity:.85}
@@ -114,7 +120,11 @@ footer{font:400 .9rem var(--sans);color:var(--ink-soft);padding-top:1rem}
 
 <aside>
   <div>
-    <div class="avatar" aria-hidden="true">OM</div>
+    <button class="avatar" id="avatar" type="button" aria-label="Pilih foto profil (JPEG)">
+      <img id="photo" src="profile-miya.jpeg" alt="Foto Ockta Miyana Putri">
+      <span class="ini" aria-hidden="true">OM</span>
+    </button>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
     <h1><span>Ockta</span><span>Miyana</span><span>Putri</span></h1>
     <p class="role">Web Developer &amp; UI Designer</p>
     <nav aria-label="Navigasi bagian">
@@ -228,6 +238,23 @@ footer{font:400 .9rem var(--sans);color:var(--ink-soft);padding-top:1rem}
 
 <script>
 (function(){
+  // Foto profil: pakai foto.jpg di folder yang sama, atau pilih file dari perangkat
+  var avatar = document.getElementById('avatar');
+  var photo = document.getElementById('photo');
+  var fileInput = document.getElementById('file');
+  photo.addEventListener('load', function(){ avatar.classList.add('has-photo'); });
+  photo.addEventListener('error', function(){ avatar.classList.remove('has-photo'); });
+  if(photo.complete && photo.naturalWidth > 0){ avatar.classList.add('has-photo'); }
+  avatar.addEventListener('click', function(){ fileInput.click(); });
+  fileInput.addEventListener('change', function(){
+    var f = fileInput.files[0];
+    if(!f) return;
+    if(f.type.indexOf('image/') !== 0){ show('File harus berupa gambar (JPEG)'); return; }
+    var reader = new FileReader();
+    reader.onload = function(){ photo.src = reader.result; show('Foto diganti'); };
+    reader.readAsDataURL(f);
+  });
+
   // Tahun otomatis
   document.getElementById('year').textContent = new Date().getFullYear();
 
