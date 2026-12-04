@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,192 +6,440 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Fahri | Profil TKJ</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --hitam:#000;
-    --abu-tua:#2a2a2a;
-    --abu:#8a8a8a;
-    --abu-muda:#d4d4d4;
-    --putih:#fff;
+:root {
+  --hitam:#000;
+  --abu-tua:#2a2a2a;
+  --abu:#8a8a8a;
+  --abu-muda:#d4d4d4;
+  --putih:#fff;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'Inter',Arial,sans-serif;
+  background:var(--hitam);
+  color:var(--abu-muda);
+  line-height:1.7;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  background-image:radial-gradient(circle at 20% 0%,#1c1c1c 0%,#000 55%);
+}
+
+/* Cahaya mengikuti kursor */
+.cahaya {
+  position:fixed;
+  left:0;
+  top:0;
+  width:420px;
+  height:420px;
+  margin:-210px 0 0 -210px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.07),transparent 65%);
+  pointer-events:none;
+  z-index:0;
+  transform:translate(var(--x,50vw),var(--y,30vh));
+}
+
+/* Kartu utama */
+.kartu {
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1000px;
+  background:linear-gradient(160deg,#161616,#0a0a0a);
+  border:1px solid var(--abu-tua);
+  display:grid;
+  grid-template-columns:340px 1fr;
+  box-shadow:0 30px 80px rgba(0,0,0,.8);
+}
+
+/* Animasi masuk */
+.muncul {
+  opacity:0;
+  transform:translateY(18px);
+  animation:naik .7s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay:calc(var(--i)*110ms + 150ms);
+}
+
+@keyframes naik {
+  to {
+    opacity:1;
+    transform:none;
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family:'Inter',Arial,sans-serif;
-    background:var(--hitam);
-    color:var(--abu-muda);
-    line-height:1.7;
-    min-height:100vh;
-    display:flex;align-items:center;justify-content:center;
-    padding:40px 20px;
-    background-image:radial-gradient(circle at 20% 0%,#1c1c1c 0%,#000 55%);
-  }
-  /* cahaya yang mengikuti kursor */
-  .cahaya{
-    position:fixed;left:0;top:0;width:420px;height:420px;
-    margin:-210px 0 0 -210px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,255,255,.07),transparent 65%);
-    pointer-events:none;z-index:0;
-    transform:translate(var(--x,50vw),var(--y,30vh));
-  }
-  .kartu{
-    position:relative;z-index:1;
-    width:100%;max-width:1000px;
-    background:linear-gradient(160deg,#161616,#0a0a0a);
-    border:1px solid var(--abu-tua);
-    display:grid;grid-template-columns:340px 1fr;
-    box-shadow:0 30px 80px rgba(0,0,0,.8);
+}
+
+/* Bagian kiri */
+.kiri {
+  background:var(--putih);
+  color:var(--hitam);
+  padding:48px 32px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+/* Foto permanen dari GitHub */
+.foto-wrap {
+  position:relative;
+  width:220px;
+  height:280px;
+  background:#e8e8e8;
+  border:1px solid var(--hitam);
+  overflow:hidden;
+  transition:transform .15s ease-out,box-shadow .3s;
+  transform-style:preserve-3d;
+}
+
+.foto-wrap:hover {
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+
+.foto-wrap img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:grayscale(100%) contrast(1.05);
+  transition:filter .4s,transform .5s;
+}
+
+.foto-wrap:hover img {
+  filter:grayscale(0) contrast(1.05);
+  transform:scale(1.05);
+}
+
+.kiri h2 {
+  margin-top:36px;
+  font:700 1.1rem 'Playfair Display',serif;
+  padding-top:22px;
+  border-top:1px solid var(--abu-muda);
+  width:100%;
+}
+
+.kiri p {
+  font-size:.88rem;
+  color:var(--abu-tua);
+  margin-top:4px;
+}
+
+/* Bagian kanan */
+.kanan {
+  padding:56px 56px 48px;
+}
+
+.nama {
+  font:700 clamp(2rem,4.5vw,3.2rem)/1.1 'Playfair Display',serif;
+  color:var(--putih);
+}
+
+.peran {
+  margin-top:10px;
+  font-size:1rem;
+  color:var(--abu);
+  min-height:1.7em;
+}
+
+.peran::after {
+  content:"";
+  display:inline-block;
+  width:2px;
+  height:1.1em;
+  background:var(--putih);
+  margin-left:3px;
+  vertical-align:-3px;
+  animation:kedip 1s steps(1) infinite;
+}
+
+@keyframes kedip {
+  50% {opacity:0}
+}
+
+.garis {
+  width:0;
+  height:2px;
+  background:var(--putih);
+  margin:22px 0 28px;
+  animation:panjang .9s .5s ease-out forwards;
+}
+
+@keyframes panjang {
+  to {width:70px}
+}
+
+.data {
+  margin-bottom:44px;
+}
+
+.baris {
+  display:grid;
+  grid-template-columns:130px 1fr;
+  padding:14px 0;
+  border-bottom:1px solid var(--abu-tua);
+  transition:padding-left .25s,background .25s;
+}
+
+.baris:first-child {
+  border-top:1px solid var(--abu-tua);
+}
+
+.baris:hover {
+  padding-left:12px;
+  background:#141414;
+}
+
+.baris dt {
+  color:var(--abu);
+  font-size:.9rem;
+}
+
+.baris dd {
+  color:var(--putih);
+  font-weight:500;
+}
+
+h3 {
+  font:500 1.4rem 'Playfair Display',serif;
+  color:var(--putih);
+  margin-bottom:8px;
+}
+
+.intro {
+  font-size:.95rem;
+  color:var(--abu);
+  margin-bottom:20px;
+  max-width:60ch;
+}
+
+/* Filter keahlian */
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.tab {
+  background:transparent;
+  color:var(--abu-muda);
+  border:1px solid var(--abu-tua);
+  padding:7px 18px;
+  font:400 .85rem 'Inter',sans-serif;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+
+.tab:hover {
+  border-color:var(--putih);
+}
+
+.tab.aktif {
+  background:var(--putih);
+  color:var(--hitam);
+  border-color:var(--putih);
+}
+
+.keahlian {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.item {
+  border:1px solid var(--abu-tua);
+  padding:16px 18px;
+  background:#0d0d0d;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .25s,background .25s,transform .25s,opacity .3s;
+  animation:masuk .45s ease-out both;
+}
+
+@keyframes masuk {
+  from {opacity:0;transform:scale(.96)}
+}
+
+.item::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  height:2px;
+  width:0;
+  background:var(--putih);
+  transition:width .35s;
+}
+
+.item:hover {
+  border-color:var(--abu);
+  background:#1a1a1a;
+  transform:translateY(-3px);
+}
+
+.item:hover::before,
+.item.buka::before {
+  width:100%;
+}
+
+.item.buka {
+  border-color:var(--putih);
+}
+
+.item strong {
+  display:flex;
+  justify-content:space-between;
+  color:var(--putih);
+  font-weight:500;
+}
+
+.item strong i {
+  font-style:normal;
+  color:var(--abu);
+  transition:transform .3s;
+}
+
+.item.buka strong i {
+  transform:rotate(45deg);
+}
+
+.item span {
+  font-size:.85rem;
+  color:var(--abu);
+}
+
+.detail {
+  max-height:0;
+  opacity:0;
+  font-size:.85rem;
+  color:var(--abu-muda);
+  transition:max-height .4s,opacity .4s,margin .4s;
+}
+
+.item.buka .detail {
+  max-height:120px;
+  opacity:1;
+  margin-top:10px;
+}
+
+.item.sembunyi {
+  display:none;
+}
+
+footer {
+  margin-top:36px;
+  padding-top:20px;
+  border-top:1px solid var(--abu-tua);
+  font-size:.8rem;
+  color:var(--abu);
+}
+
+/* Responsif */
+@media (max-width:820px) {
+  .kartu {
+    grid-template-columns:1fr;
   }
 
-  /* animasi masuk: satu urutan saat halaman dibuka */
-  .muncul{opacity:0;transform:translateY(18px);animation:naik .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*110ms + 150ms)}
-  @keyframes naik{to{opacity:1;transform:none}}
+  .kanan {
+    padding:36px 24px;
+  }
 
-  /* kiri */
-  .kiri{
-    background:var(--putih);color:var(--hitam);
-    padding:48px 32px;
-    display:flex;flex-direction:column;align-items:center;text-align:center;
+  .baris {
+    grid-template-columns:100px 1fr;
   }
-  .foto-wrap{
-    position:relative;width:220px;height:280px;
-    background:#e8e8e8;border:1px solid var(--hitam);
-    overflow:hidden;cursor:pointer;
-    transition:transform .15s ease-out,box-shadow .3s;
-    transform-style:preserve-3d;
-  }
-  .foto-wrap:hover{box-shadow:0 18px 40px rgba(0,0,0,.35)}
-  .foto-wrap img{
-    width:100%;height:100%;object-fit:cover;display:none;
-    filter:grayscale(100%) contrast(1.05);
-    transition:filter .4s,transform .5s;
-  }
-  .foto-wrap:hover img{filter:grayscale(0) contrast(1.05);transform:scale(1.05)}
-  .foto-wrap.ada img{display:block}
-  .foto-wrap.ada img.baru{animation:fokus .8s ease-out}
-  @keyframes fokus{from{opacity:0;filter:grayscale(100%) blur(12px);transform:scale(1.15)}to{opacity:1}}
-  .placeholder{
-    position:absolute;inset:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:10px;
-    color:var(--abu-tua);font-size:.9rem;padding:20px;
-  }
-  .placeholder svg{width:44px;height:44px;stroke:var(--abu-tua);animation:melayang 3s ease-in-out infinite}
-  @keyframes melayang{50%{transform:translateY(-6px)}}
-  .foto-wrap.ada .placeholder{display:none}
-  .foto-wrap:focus-visible,.tombol:focus-visible,.tab:focus-visible,.item:focus-visible{outline:3px solid var(--abu);outline-offset:3px}
-  .tombol{
-    margin-top:20px;background:var(--hitam);color:var(--putih);
-    border:1px solid var(--hitam);padding:11px 26px;
-    font:500 .85rem 'Inter',sans-serif;letter-spacing:.06em;cursor:pointer;
-    transition:background .2s,color .2s,transform .15s;
-  }
-  .tombol:hover{background:var(--putih);color:var(--hitam)}
-  .tombol:active{transform:scale(.96)}
-  .catatan{margin-top:10px;font-size:.75rem;color:var(--abu)}
-  .kiri h2{
-    margin-top:36px;font:700 1.1rem 'Playfair Display',serif;
-    padding-top:22px;border-top:1px solid var(--abu-muda);width:100%;
-  }
-  .kiri p{font-size:.88rem;color:var(--abu-tua);margin-top:4px}
 
-  /* kanan */
-  .kanan{padding:56px 56px 48px}
-  .nama{font:700 clamp(2rem,4.5vw,3.2rem)/1.1 'Playfair Display',serif;color:var(--putih)}
-  .peran{margin-top:10px;font-size:1rem;color:var(--abu);min-height:1.7em}
-  .peran::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--putih);margin-left:3px;vertical-align:-3px;animation:kedip 1s steps(1) infinite}
-  @keyframes kedip{50%{opacity:0}}
-  .garis{width:0;height:2px;background:var(--putih);margin:22px 0 28px;animation:panjang .9s .5s ease-out forwards}
-  @keyframes panjang{to{width:70px}}
-  .data{margin-bottom:44px}
-  .baris{display:grid;grid-template-columns:130px 1fr;padding:14px 0;border-bottom:1px solid var(--abu-tua);transition:padding-left .25s,background .25s}
-  .baris:first-child{border-top:1px solid var(--abu-tua)}
-  .baris:hover{padding-left:12px;background:#141414}
-  .baris dt{color:var(--abu);font-size:.9rem}
-  .baris dd{color:var(--putih);font-weight:500}
-
-  h3{font:500 1.4rem 'Playfair Display',serif;color:var(--putih);margin-bottom:8px}
-  .intro{font-size:.95rem;color:var(--abu);margin-bottom:20px;max-width:60ch}
-
-  /* tab filter */
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .tab{
-    background:transparent;color:var(--abu-muda);
-    border:1px solid var(--abu-tua);padding:7px 18px;
-    font:400 .85rem 'Inter',sans-serif;cursor:pointer;
-    transition:background .2s,color .2s,border-color .2s;
+  .cahaya {
+    display:none;
   }
-  .tab:hover{border-color:var(--putih)}
-  .tab.aktif{background:var(--putih);color:var(--hitam);border-color:var(--putih)}
+}
 
-  .keahlian{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .item{
-    border:1px solid var(--abu-tua);padding:16px 18px;background:#0d0d0d;
-    cursor:pointer;position:relative;overflow:hidden;
-    transition:border-color .25s,background .25s,transform .25s,opacity .3s;
-    animation:masuk .45s ease-out both;
+@media (max-width:520px) {
+  .keahlian {
+    grid-template-columns:1fr;
   }
-  @keyframes masuk{from{opacity:0;transform:scale(.96)}}
-  .item::before{
-    content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--putih);
-    transition:width .35s;
-  }
-  .item:hover{border-color:var(--abu);background:#1a1a1a;transform:translateY(-3px)}
-  .item:hover::before,.item.buka::before{width:100%}
-  .item.buka{border-color:var(--putih)}
-  .item strong{display:flex;justify-content:space-between;color:var(--putih);font-weight:500}
-  .item strong i{font-style:normal;color:var(--abu);transition:transform .3s}
-  .item.buka strong i{transform:rotate(45deg)}
-  .item span{font-size:.85rem;color:var(--abu)}
-  .detail{max-height:0;opacity:0;font-size:.85rem;color:var(--abu-muda);transition:max-height .4s,opacity .4s,margin .4s}
-  .item.buka .detail{max-height:120px;opacity:1;margin-top:10px}
-  .item.sembunyi{display:none}
+}
 
-  footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--abu-tua);font-size:.8rem;color:var(--abu)}
-
-  @media (max-width:820px){
-    .kartu{grid-template-columns:1fr}
-    .kanan{padding:36px 24px}
-    .baris{grid-template-columns:100px 1fr}
-    .cahaya{display:none}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-delay:0s!important;
+    transition:none!important;
   }
-  @media (max-width:520px){.keahlian{grid-template-columns:1fr}}
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
-  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="cahaya" id="cahaya"></div>
 
 <main class="kartu">
+
   <aside class="kiri">
-    <div class="foto-wrap muncul" style="--i:0" id="fotoWrap" tabindex="0" role="button" aria-label="Pilih foto profil">
-      <img id="fotoProfil" alt="Foto Muhammad Fahri">
-      <div class="placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        <span>Klik untuk upload foto</span>
-      </div>
+
+    <!-- FOTO PERMANEN -->
+    <div class="foto-wrap muncul" style="--i:0">
+      <img
+        src="profile-fahri.jpeg"
+        alt="Foto Muhammad Fahri"
+      >
     </div>
-    <input type="file" id="inputFoto" accept="image/*" hidden>
-    <button class="tombol muncul" style="--i:1" id="tombolUpload" type="button">Upload Foto</button>
-    <p class="catatan muncul" style="--i:2">Format JPG, PNG, atau WEBP</p>
-    <h2 class="muncul" style="--i:3">SMK Bina Mandiri Multimedia</h2>
-    <p class="muncul" style="--i:4">Teknik Komputer dan Jaringan</p>
+
+    <h2 class="muncul" style="--i:3">
+      SMK Bina Mandiri Multimedia
+    </h2>
+
+    <p class="muncul" style="--i:4">
+      Teknik Komputer dan Jaringan
+    </p>
+
   </aside>
 
   <section class="kanan">
-    <h1 class="nama muncul" style="--i:1">Muhammad Fahri</h1>
-    <p class="peran muncul" style="--i:2" id="peran" aria-live="off"></p>
+
+    <h1 class="nama muncul" style="--i:1">
+      Muhammad Fahri
+    </h1>
+
+    <p class="peran muncul" style="--i:2" id="peran"></p>
+
     <div class="garis"></div>
 
     <dl class="data muncul" style="--i:4">
-      <div class="baris"><dt>Nama Lengkap</dt><dd>Muhammad Fahri</dd></div>
-      <div class="baris"><dt>Kelas</dt><dd>11 TKJ</dd></div>
-      <div class="baris"><dt>Asal Sekolah</dt><dd>SMK Bina Mandiri Multimedia</dd></div>
+      <div class="baris">
+        <dt>Nama Lengkap</dt>
+        <dd>Muhammad Fahri</dd>
+      </div>
+
+      <div class="baris">
+        <dt>Kelas</dt>
+        <dd>11 TKJ</dd>
+      </div>
+
+      <div class="baris">
+        <dt>Asal Sekolah</dt>
+        <dd>SMK Bina Mandiri Multimedia</dd>
+      </div>
     </dl>
 
     <div class="muncul" style="--i:5">
+
       <h3>Keunggulan</h3>
-      <p class="intro">Menguasai bidang Teknik Komputer dan Jaringan dari tingkat dasar hingga menengah. Pilih kategori atau klik kartu untuk melihat detail.</p>
+
+      <p class="intro">
+        Menguasai bidang Teknik Komputer dan Jaringan dari tingkat dasar hingga menengah.
+        Pilih kategori atau klik kartu untuk melihat detail.
+      </p>
 
       <div class="tabs" role="tablist">
         <button class="tab aktif" data-k="semua" role="tab">Semua</button>
@@ -200,104 +449,187 @@
       </div>
 
       <div class="keahlian" id="keahlian">
-        <div class="item" data-k="jaringan" tabindex="0"><strong>MikroTik <i>+</i></strong><span>Konfigurasi router dan manajemen jaringan</span><p class="detail">Pengaturan router MikroTik, IP address, DHCP, dan pengelolaan lalu lintas jaringan.</p></div>
-        <div class="item" data-k="jaringan" tabindex="0"><strong>Subnetting <i>+</i></strong><span>Pembagian dan perencanaan alamat IP</span><p class="detail">Membagi jaringan menjadi beberapa subnet sesuai kebutuhan dengan perhitungan IP dan netmask.</p></div>
-        <div class="item" data-k="jaringan" tabindex="0"><strong>VLAN <i>+</i></strong><span>Segmentasi jaringan</span><p class="detail">Memisahkan jaringan secara logis agar lebih tertata dan aman.</p></div>
-        <div class="item" data-k="jaringan" tabindex="0"><strong>Cisco <i>+</i></strong><span>Konfigurasi perangkat jaringan Cisco</span><p class="detail">Konfigurasi dasar switch dan router Cisco melalui CLI.</p></div>
-        <div class="item" data-k="jaringan" tabindex="0"><strong>Pemasangan WiFi <i>+</i></strong><span>Instalasi dan pengaturan jaringan nirkabel</span><p class="detail">Memasang dan mengatur access point agar sinyal stabil dan merata.</p></div>
-        <div class="item" data-k="hardware" tabindex="0"><strong>Rakit PC <i>+</i></strong><span>Perakitan dan perawatan komputer</span><p class="detail">Merakit komputer dari komponen, memasang sistem operasi, dan melakukan perawatan.</p></div>
-        <div class="item" data-k="elektronika" tabindex="0"><strong>Solder <i>+</i></strong><span>Perbaikan dan penyambungan komponen</span><p class="detail">Menyolder komponen elektronika dan kabel dengan rapi.</p></div>
-        <div class="item" data-k="elektronika" tabindex="0"><strong>Kelistrikan Sederhana <i>+</i></strong><span>Dasar instalasi dan rangkaian listrik</span><p class="detail">Membuat dan memahami rangkaian listrik sederhana.</p></div>
-        <div class="item" data-k="elektronika" tabindex="0" style="grid-column:1/-1"><strong>Arduino Uno <i>+</i></strong><span>Proyek elektronika berbasis mikrokontroler</span><p class="detail">Membuat kelistrikan sederhana dengan Arduino Uno, misalnya mengontrol lampu, sensor, dan relay.</p></div>
+
+        <div class="item" data-k="jaringan" tabindex="0">
+          <strong>MikroTik <i>+</i></strong>
+          <span>Konfigurasi router dan manajemen jaringan</span>
+          <p class="detail">Pengaturan router MikroTik, IP address, DHCP, dan pengelolaan lalu lintas jaringan.</p>
+        </div>
+
+        <div class="item" data-k="jaringan" tabindex="0">
+          <strong>Subnetting <i>+</i></strong>
+          <span>Pembagian dan perencanaan alamat IP</span>
+          <p class="detail">Membagi jaringan menjadi beberapa subnet sesuai kebutuhan dengan perhitungan IP dan netmask.</p>
+        </div>
+
+        <div class="item" data-k="jaringan" tabindex="0">
+          <strong>VLAN <i>+</i></strong>
+          <span>Segmentasi jaringan</span>
+          <p class="detail">Memisahkan jaringan secara logis agar lebih tertata dan aman.</p>
+        </div>
+
+        <div class="item" data-k="jaringan" tabindex="0">
+          <strong>Cisco <i>+</i></strong>
+          <span>Konfigurasi perangkat jaringan Cisco</span>
+          <p class="detail">Konfigurasi dasar switch dan router Cisco melalui CLI.</p>
+        </div>
+
+        <div class="item" data-k="jaringan" tabindex="0">
+          <strong>Pemasangan WiFi <i>+</i></strong>
+          <span>Instalasi dan pengaturan jaringan nirkabel</span>
+          <p class="detail">Memasang dan mengatur access point agar sinyal stabil dan merata.</p>
+        </div>
+
+        <div class="item" data-k="hardware" tabindex="0">
+          <strong>Rakit PC <i>+</i></strong>
+          <span>Perakitan dan perawatan komputer</span>
+          <p class="detail">Merakit komputer dari komponen, memasang sistem operasi, dan melakukan perawatan.</p>
+        </div>
+
+        <div class="item" data-k="elektronika" tabindex="0">
+          <strong>Solder <i>+</i></strong>
+          <span>Perbaikan dan penyambungan komponen</span>
+          <p class="detail">Menyolder komponen elektronika dan kabel dengan rapi.</p>
+        </div>
+
+        <div class="item" data-k="elektronika" tabindex="0">
+          <strong>Kelistrikan Sederhana <i>+</i></strong>
+          <span>Dasar instalasi dan rangkaian listrik</span>
+          <p class="detail">Membuat dan memahami rangkaian listrik sederhana.</p>
+        </div>
+
+        <div class="item" data-k="elektronika" tabindex="0" style="grid-column:1/-1">
+          <strong>Arduino Uno <i>+</i></strong>
+          <span>Proyek elektronika berbasis mikrokontroler</span>
+          <p class="detail">Membuat proyek berbasis Arduino Uno, misalnya mengontrol lampu, sensor, dan relay.</p>
+        </div>
+
       </div>
     </div>
 
-    <footer>Muhammad Fahri &mdash; 11 TKJ, SMK Bina Mandiri Multimedia</footer>
+    <footer>
+      Muhammad Fahri &mdash; 11 TKJ, SMK Bina Mandiri Multimedia
+    </footer>
+
   </section>
 </main>
 
 <script>
-  /* upload foto */
-  const input = document.getElementById('inputFoto');
-  const img = document.getElementById('fotoProfil');
-  const wrap = document.getElementById('fotoWrap');
-  const pilih = () => input.click();
-  document.getElementById('tombolUpload').addEventListener('click', pilih);
-  wrap.addEventListener('click', pilih);
-  wrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pilih(); } });
-  input.addEventListener('change', () => {
-    const f = input.files[0];
-    if (!f || !f.type.startsWith('image/')) return;
-    const r = new FileReader();
-    r.onload = e => {
-      img.classList.remove('baru'); void img.offsetWidth;
-      img.src = e.target.result;
-      wrap.classList.add('ada');
-      img.classList.add('baru');
-    };
-    r.readAsDataURL(f);
-  });
 
-  /* efek miring foto mengikuti kursor */
-  wrap.addEventListener('mousemove', e => {
-    const b = wrap.getBoundingClientRect();
-    const x = (e.clientX - b.left) / b.width - .5;
-    const y = (e.clientY - b.top) / b.height - .5;
-    wrap.style.transform = `perspective(600px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
-  });
-  wrap.addEventListener('mouseleave', () => wrap.style.transform = '');
+/* Efek miring foto mengikuti kursor */
+const wrap = document.querySelector('.foto-wrap');
 
-  /* cahaya mengikuti kursor */
-  const cahaya = document.getElementById('cahaya');
-  addEventListener('mousemove', e => {
-    cahaya.style.setProperty('--x', e.clientX + 'px');
-    cahaya.style.setProperty('--y', e.clientY + 'px');
-  });
+wrap.addEventListener('mousemove', e => {
+  const b = wrap.getBoundingClientRect();
+  const x = (e.clientX - b.left) / b.width - .5;
+  const y = (e.clientY - b.top) / b.height - .5;
 
-  /* teks mengetik bergantian */
-  const peran = document.getElementById('peran');
-  const kata = ['Siswa 11 TKJ', 'Jaringan MikroTik & Cisco', 'Perakit PC & Teknisi WiFi', 'Pembuat proyek Arduino Uno'];
-  const kurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (kurang) { peran.textContent = kata[0]; }
-  else {
-    let k = 0, h = 0, hapus = false;
-    (function ketik(){
-      const t = kata[k];
-      h += hapus ? -1 : 1;
-      peran.textContent = t.slice(0, h);
-      let jeda = hapus ? 35 : 80;
-      if (!hapus && h === t.length) { hapus = true; jeda = 1600; }
-      else if (hapus && h === 0) { hapus = false; k = (k + 1) % kata.length; jeda = 400; }
-      setTimeout(ketik, jeda);
-    })();
-  }
+  wrap.style.transform =
+    `perspective(600px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+});
 
-  /* filter kategori */
-  const items = [...document.querySelectorAll('.item')];
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('aktif'));
-      tab.classList.add('aktif');
-      const k = tab.dataset.k;
-      items.forEach((it, i) => {
-        const cocok = k === 'semua' || it.dataset.k === k;
-        it.classList.toggle('sembunyi', !cocok);
-        it.classList.remove('buka');
-        if (cocok) { it.style.animation = 'none'; void it.offsetWidth; it.style.animation = `masuk .45s ${i*40}ms ease-out both`; }
-      });
+wrap.addEventListener('mouseleave', () => {
+  wrap.style.transform = '';
+});
+
+/* Cahaya mengikuti kursor */
+const cahaya = document.getElementById('cahaya');
+
+addEventListener('mousemove', e => {
+  cahaya.style.setProperty('--x', e.clientX + 'px');
+  cahaya.style.setProperty('--y', e.clientY + 'px');
+});
+
+/* Teks mengetik bergantian */
+const peran = document.getElementById('peran');
+
+const kata = [
+  'Siswa 11 TKJ',
+  'Jaringan MikroTik & Cisco',
+  'Perakit PC & Teknisi WiFi',
+  'Pembuat proyek Arduino Uno'
+];
+
+const kurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (kurang) {
+  peran.textContent = kata[0];
+} else {
+  let k = 0, h = 0, hapus = false;
+
+  (function ketik() {
+    const t = kata[k];
+
+    h += hapus ? -1 : 1;
+    peran.textContent = t.slice(0, h);
+
+    let jeda = hapus ? 35 : 80;
+
+    if (!hapus && h === t.length) {
+      hapus = true;
+      jeda = 1600;
+    } else if (hapus && h === 0) {
+      hapus = false;
+      k = (k + 1) % kata.length;
+      jeda = 400;
+    }
+
+    setTimeout(ketik, jeda);
+  })();
+}
+
+/* Filter kategori */
+const items = [...document.querySelectorAll('.item')];
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+
+    document.querySelectorAll('.tab').forEach(t =>
+      t.classList.remove('aktif')
+    );
+
+    tab.classList.add('aktif');
+
+    const k = tab.dataset.k;
+
+    items.forEach((it, i) => {
+      const cocok = k === 'semua' || it.dataset.k === k;
+
+      it.classList.toggle('sembunyi', !cocok);
+      it.classList.remove('buka');
+
+      if (cocok) {
+        it.style.animation = 'none';
+        void it.offsetWidth;
+        it.style.animation = `masuk .45s ${i*40}ms ease-out both`;
+      }
     });
   });
+});
 
-  /* klik kartu untuk buka detail */
-  items.forEach(it => {
-    const toggle = () => {
-      const sudah = it.classList.contains('buka');
-      items.forEach(x => x.classList.remove('buka'));
-      if (!sudah) it.classList.add('buka');
-    };
-    it.addEventListener('click', toggle);
-    it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+/* Klik kartu untuk membuka detail */
+items.forEach(it => {
+
+  const toggle = () => {
+    const sudah = it.classList.contains('buka');
+
+    items.forEach(x => x.classList.remove('buka'));
+
+    if (!sudah) it.classList.add('buka');
+  };
+
+  it.addEventListener('click', toggle);
+
+  it.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggle();
+    }
   });
+
+});
+
 </script>
+
 </body>
 </html>
