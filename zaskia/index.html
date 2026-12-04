@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,222 +6,571 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zaskia | Web Developer</title>
 <meta name="description" content="CV dan portofolio Zaskia, Web Developer.">
+
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --bg:#f3f5f2;
-    --kertas:#fbfcfa;
-    --tinta:#0f1412;
-    --redup:#5b645f;
-    --garis:#d5dad4;
-    --aksen:#0f6e5b;
-    --aksen-muda:#d9ebe3;
-    --display:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;
-    --isi:'DM Sans','Segoe UI',Arial,sans-serif;
+:root{
+  --bg:#f3f5f2;
+  --kertas:#fbfcfa;
+  --tinta:#0f1412;
+  --redup:#5b645f;
+  --garis:#d5dad4;
+  --aksen:#0f6e5b;
+  --aksen-muda:#d9ebe3;
+  --display:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;
+  --isi:'DM Sans','Segoe UI',Arial,sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:24px;
+}
+
+body{
+  font-family:var(--isi);
+  background:var(--bg);
+  color:var(--tinta);
+  line-height:1.7;
+  font-size:1rem;
+}
+
+a{color:inherit}
+
+:focus-visible{
+  outline:3px solid var(--aksen);
+  outline-offset:3px;
+}
+
+.halaman{
+  max-width:1180px;
+  margin:0 auto;
+  padding:48px 28px 80px;
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:72px;
+  align-items:start;
+}
+
+/* Kolom kiri */
+.samping{
+  position:sticky;
+  top:32px;
+}
+
+.foto{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:160px 160px 14px 14px;
+  background:var(--aksen-muda);
+  overflow:hidden;
+}
+
+.foto::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(15,20,18,.12);
+  pointer-events:none;
+}
+
+.foto img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.monogram{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  font:800 8rem var(--display);
+  color:var(--aksen);
+}
+
+.foto.kosong img{display:none}
+.foto.kosong .monogram{display:flex}
+
+.bingkai{position:relative}
+
+.bingkai::before{
+  content:"";
+  position:absolute;
+  inset:14px -14px -14px 14px;
+  border:1.5px solid var(--aksen);
+  border-radius:174px 174px 14px 14px;
+  z-index:-1;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:34px;
+  font-size:.85rem;
+  color:var(--aksen);
+  background:var(--aksen-muda);
+  padding:6px 14px;
+  border-radius:99px;
+  font-weight:500;
+}
+
+.status i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--aksen);
+  animation:denyut 2s infinite;
+}
+
+@keyframes denyut{
+  50%{opacity:.25}
+}
+
+nav{
+  margin-top:28px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--redup);
+  padding:8px 0 8px 18px;
+  border-left:2px solid var(--garis);
+  font-size:.95rem;
+  transition:color .2s,border-color .2s,padding-left .2s;
+}
+
+nav a:hover{color:var(--tinta)}
+
+nav a.aktif{
+  color:var(--tinta);
+  border-color:var(--aksen);
+  padding-left:24px;
+  font-weight:500;
+}
+
+.kontak-kecil{
+  margin-top:26px;
+  font-size:.9rem;
+  color:var(--redup);
+  display:grid;
+  gap:4px;
+}
+
+.kontak-kecil a{
+  text-decoration:none;
+  border-bottom:1px solid var(--garis);
+  width:fit-content;
+  transition:border-color .2s,color .2s;
+}
+
+.kontak-kecil a:hover{
+  color:var(--aksen);
+  border-color:var(--aksen);
+}
+
+/* Kolom kanan */
+.hero{
+  padding-bottom:64px;
+  border-bottom:1px solid var(--garis);
+  animation:masuk .9s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes masuk{
+  from{opacity:0;transform:translateY(20px)}
+}
+
+.salam{
+  color:var(--redup);
+  font-size:1.05rem;
+  margin-bottom:10px;
+}
+
+h1{
+  font:800 clamp(3.6rem,10vw,7.6rem)/.92 var(--display);
+  letter-spacing:-.045em;
+}
+
+.peran{
+  margin-top:18px;
+  font:500 clamp(1.2rem,2.4vw,1.6rem)/1.3 var(--display);
+  color:var(--aksen);
+}
+
+.pernyataan{
+  margin-top:32px;
+  max-width:34ch;
+  font:500 clamp(1.5rem,3vw,2.1rem)/1.3 var(--display);
+  letter-spacing:-.02em;
+}
+
+.aksi{
+  margin-top:36px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.btn{
+  font:500 .95rem var(--isi);
+  text-decoration:none;
+  cursor:pointer;
+  padding:13px 26px;
+  border-radius:99px;
+  border:1.5px solid var(--tinta);
+  transition:background .2s,color .2s,transform .15s;
+}
+
+.btn.utama{
+  background:var(--tinta);
+  color:var(--bg);
+}
+
+.btn.utama:hover{
+  background:var(--aksen);
+  border-color:var(--aksen);
+}
+
+.btn.garis{
+  background:transparent;
+  color:var(--tinta);
+}
+
+.btn.garis:hover{
+  background:var(--tinta);
+  color:var(--bg);
+}
+
+.btn:active{transform:scale(.97)}
+
+section{
+  padding:64px 0;
+  border-bottom:1px solid var(--garis);
+}
+
+section:last-of-type{border-bottom:0}
+
+h2{
+  font:700 clamp(1.8rem,3.4vw,2.4rem)/1.1 var(--display);
+  letter-spacing:-.03em;
+  margin-bottom:32px;
+}
+
+.tentang p{
+  max-width:62ch;
+  color:#2c3531;
+  font-size:1.08rem;
+}
+
+.tentang p+p{margin-top:16px}
+
+/* Pengalaman dan pendidikan */
+.daftar{display:grid}
+
+.baris{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:24px;
+  padding:26px 0;
+  border-top:1px solid var(--garis);
+}
+
+.baris:last-child{border-bottom:1px solid var(--garis)}
+
+.waktu{
+  color:var(--redup);
+  font-size:.92rem;
+  padding-top:4px;
+}
+
+.baris h3{
+  font:700 1.25rem/1.3 var(--display);
+  letter-spacing:-.01em;
+}
+
+.tempat{
+  color:var(--aksen);
+  font-weight:500;
+  font-size:.95rem;
+  margin:2px 0 8px;
+}
+
+.baris p,.baris ul{color:#2c3531;max-width:60ch}
+.baris ul{margin:8px 0 0 18px}
+.baris li{margin-top:4px}
+
+/* Proyek */
+.proyek{display:grid;gap:0}
+
+.proyek a{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px 24px;
+  align-items:center;
+  text-decoration:none;
+  padding:26px 0;
+  border-top:1px solid var(--garis);
+  transition:padding .3s,background .3s;
+}
+
+.proyek a:last-child{border-bottom:1px solid var(--garis)}
+
+.proyek a:hover{
+  padding-left:18px;
+  padding-right:18px;
+  background:var(--kertas);
+}
+
+.proyek h3{
+  font:700 1.4rem/1.2 var(--display);
+  letter-spacing:-.02em;
+}
+
+.proyek p{
+  grid-column:1;
+  color:var(--redup);
+  max-width:56ch;
+  font-size:.97rem;
+}
+
+.tag{
+  grid-column:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:6px;
+}
+
+.tag span{
+  font-size:.78rem;
+  padding:3px 11px;
+  border:1px solid var(--garis);
+  border-radius:99px;
+  color:var(--redup);
+  background:var(--kertas);
+}
+
+.panah{
+  grid-column:2;
+  grid-row:1/4;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1.5px solid var(--tinta);
+  display:grid;
+  place-items:center;
+  transition:background .25s,color .25s,transform .3s;
+}
+
+.proyek a:hover .panah{
+  background:var(--aksen);
+  border-color:var(--aksen);
+  color:#fff;
+  transform:rotate(-45deg);
+}
+
+/* Keahlian */
+.skill{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+.skill h3{
+  font:700 1.05rem var(--display);
+  margin-bottom:12px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--tinta);
+}
+
+.skill ul{
+  list-style:none;
+  display:grid;
+  gap:8px;
+}
+
+.skill li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#2c3531;
+}
+
+.skill li::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--aksen);
+}
+
+/* Kontak */
+.kontak p{
+  font:500 clamp(1.4rem,3vw,2rem)/1.3 var(--display);
+  letter-spacing:-.02em;
+  max-width:24ch;
+  margin-bottom:26px;
+}
+
+footer{
+  margin-top:40px;
+  color:var(--redup);
+  font-size:.85rem;
+}
+
+/* Animasi scroll */
+.tunggu{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .7s,transform .7s;
+}
+
+.tunggu.tampil{
+  opacity:1;
+  transform:none;
+}
+
+/* Tablet */
+@media (max-width:940px){
+  .halaman{
+    grid-template-columns:1fr;
+    gap:48px;
+    padding-top:32px;
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:24px}
-  body{font-family:var(--isi);background:var(--bg);color:var(--tinta);line-height:1.7;font-size:1rem}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--aksen);outline-offset:3px}
+
+  .samping{
+    position:static;
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:28px;
+    align-items:center;
+  }
+
+  .bingkai::before{
+    inset:10px -10px -10px 10px;
+  }
+
+  .status{margin-top:0}
+  nav{display:none}
+
+  .kontak-kecil{margin-top:12px}
+  .skill{grid-template-columns:1fr 1fr}
+}
+
+/* Ponsel */
+@media (max-width:560px){
+  .halaman{padding:24px 20px 60px}
+
+  .samping{grid-template-columns:1fr}
+
+  .bingkai{max-width:240px}
+
+  .baris{
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+
+  .skill{grid-template-columns:1fr}
+}
+
+/* Aksesibilitas */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .tunggu{
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* Cetak PDF */
+@media print{
+  body{background:#fff}
 
   .halaman{
-    max-width:1180px;margin:0 auto;padding:48px 28px 80px;
-    display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:start;
+    display:block;
+    padding:0;
   }
 
-  /* ===== kolom kiri (menempel) ===== */
-  .samping{position:sticky;top:32px}
-  .foto{
-    position:relative;width:100%;aspect-ratio:4/5;
-    border-radius:160px 160px 14px 14px;
-    background:var(--aksen-muda);
-    overflow:hidden;
+  .samping{
+    position:static;
+    margin-bottom:24px;
   }
-  .foto::after{
-    content:"";position:absolute;inset:0;border-radius:inherit;
-    box-shadow:inset 0 0 0 1px rgba(15,20,18,.12);pointer-events:none;
-  }
-  .foto img{width:100%;height:100%;object-fit:cover;display:block}
-  .monogram{
-    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-    font:800 8rem var(--display);color:var(--aksen);
-  }
-  .foto.kosong img{display:none}
-  .foto.kosong .monogram{display:flex}
-  .bingkai{position:relative}
-  .bingkai::before{
-    content:"";position:absolute;inset:14px -14px -14px 14px;
-    border:1.5px solid var(--aksen);border-radius:174px 174px 14px 14px;z-index:-1;
-  }
-  .status{
-    display:inline-flex;align-items:center;gap:8px;margin-top:34px;
-    font-size:.85rem;color:var(--aksen);background:var(--aksen-muda);
-    padding:6px 14px;border-radius:99px;font-weight:500;
-  }
-  .status i{width:8px;height:8px;border-radius:50%;background:var(--aksen);animation:denyut 2s infinite}
-  @keyframes denyut{50%{opacity:.25}}
 
-  nav{margin-top:28px;display:flex;flex-direction:column;gap:2px}
-  nav a{
-    text-decoration:none;color:var(--redup);padding:8px 0 8px 18px;
-    border-left:2px solid var(--garis);font-size:.95rem;
-    transition:color .2s,border-color .2s,padding-left .2s;
-  }
-  nav a:hover{color:var(--tinta)}
-  nav a.aktif{color:var(--tinta);border-color:var(--aksen);padding-left:24px;font-weight:500}
+  nav,.aksi,.panah,.status{display:none}
 
-  .kontak-kecil{margin-top:26px;font-size:.9rem;color:var(--redup);display:grid;gap:4px}
-  .kontak-kecil a{text-decoration:none;border-bottom:1px solid var(--garis);width:fit-content;transition:border-color .2s,color .2s}
-  .kontak-kecil a:hover{color:var(--aksen);border-color:var(--aksen)}
+  section{
+    padding:24px 0;
+    break-inside:avoid;
+  }
 
-  /* ===== kolom kanan ===== */
-  .hero{padding-bottom:64px;border-bottom:1px solid var(--garis);animation:masuk .9s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes masuk{from{opacity:0;transform:translateY(20px)}}
-  .salam{color:var(--redup);font-size:1.05rem;margin-bottom:10px}
-  h1{
-    font:800 clamp(3.6rem,10vw,7.6rem)/.92 var(--display);
-    letter-spacing:-.045em;
+  .tunggu{
+    opacity:1;
+    transform:none;
   }
-  .peran{
-    margin-top:18px;font:500 clamp(1.2rem,2.4vw,1.6rem)/1.3 var(--display);color:var(--aksen);
-  }
-  .pernyataan{
-    margin-top:32px;max-width:34ch;
-    font:500 clamp(1.5rem,3vw,2.1rem)/1.3 var(--display);letter-spacing:-.02em;
-  }
-  .aksi{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
-  .btn{
-    font:500 .95rem var(--isi);text-decoration:none;cursor:pointer;
-    padding:13px 26px;border-radius:99px;border:1.5px solid var(--tinta);
-    transition:background .2s,color .2s,transform .15s;
-  }
-  .btn.utama{background:var(--tinta);color:var(--bg)}
-  .btn.utama:hover{background:var(--aksen);border-color:var(--aksen)}
-  .btn.garis{background:transparent;color:var(--tinta)}
-  .btn.garis:hover{background:var(--tinta);color:var(--bg)}
-  .btn:active{transform:scale(.97)}
-
-  section{padding:64px 0;border-bottom:1px solid var(--garis)}
-  section:last-of-type{border-bottom:0}
-  h2{font:700 clamp(1.8rem,3.4vw,2.4rem)/1.1 var(--display);letter-spacing:-.03em;margin-bottom:32px}
-
-  .tentang p{max-width:62ch;color:#2c3531;font-size:1.08rem}
-  .tentang p+p{margin-top:16px}
-
-  /* pengalaman */
-  .daftar{display:grid}
-  .baris{
-    display:grid;grid-template-columns:150px 1fr;gap:24px;
-    padding:26px 0;border-top:1px solid var(--garis);
-  }
-  .baris:last-child{border-bottom:1px solid var(--garis)}
-  .waktu{color:var(--redup);font-size:.92rem;padding-top:4px}
-  .baris h3{font:700 1.25rem/1.3 var(--display);letter-spacing:-.01em}
-  .tempat{color:var(--aksen);font-weight:500;font-size:.95rem;margin:2px 0 8px}
-  .baris p{color:#2c3531;max-width:60ch}
-  .baris ul{margin:8px 0 0 18px;color:#2c3531}
-  .baris li{margin-top:4px}
-
-  /* proyek */
-  .proyek{display:grid;gap:0}
-  .proyek a{
-    display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;
-    text-decoration:none;padding:26px 0;border-top:1px solid var(--garis);
-    transition:padding .3s,background .3s;
-  }
-  .proyek a:last-child{border-bottom:1px solid var(--garis)}
-  .proyek a:hover{padding-left:18px;padding-right:18px;background:var(--kertas)}
-  .proyek h3{font:700 1.4rem/1.2 var(--display);letter-spacing:-.02em}
-  .proyek p{grid-column:1;color:var(--redup);max-width:56ch;font-size:.97rem}
-  .tag{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .tag span{font-size:.78rem;padding:3px 11px;border:1px solid var(--garis);border-radius:99px;color:var(--redup);background:var(--kertas)}
-  .panah{
-    grid-column:2;grid-row:1/4;width:46px;height:46px;border-radius:50%;
-    border:1.5px solid var(--tinta);display:grid;place-items:center;
-    transition:background .25s,color .25s,transform .3s;
-  }
-  .proyek a:hover .panah{background:var(--aksen);border-color:var(--aksen);color:#fff;transform:rotate(-45deg)}
-
-  /* skill */
-  .skill{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .skill h3{font:700 1.05rem var(--display);margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--tinta)}
-  .skill ul{list-style:none;display:grid;gap:8px}
-  .skill li{display:flex;align-items:center;gap:10px;color:#2c3531}
-  .skill li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--aksen)}
-
-  /* kontak */
-  .kontak p{font:500 clamp(1.4rem,3vw,2rem)/1.3 var(--display);letter-spacing:-.02em;max-width:24ch;margin-bottom:26px}
-  footer{margin-top:40px;color:var(--redup);font-size:.85rem}
-
-  /* muncul saat discroll */
-  .tunggu{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
-  .tunggu.tampil{opacity:1;transform:none}
-
-  @media (max-width:940px){
-    .halaman{grid-template-columns:1fr;gap:48px;padding-top:32px}
-    .samping{position:static;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
-    .bingkai::before{inset:10px -10px -10px 10px}
-    .status{margin-top:0}
-    nav{display:none}
-    .kontak-kecil{margin-top:12px}
-    .skill{grid-template-columns:1fr 1fr}
-  }
-  @media (max-width:560px){
-    .halaman{padding:24px 20px 60px}
-    .samping{grid-template-columns:1fr}
-    .bingkai{max-width:240px}
-    .baris{grid-template-columns:1fr;gap:4px}
-    .skill{grid-template-columns:1fr}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .tunggu{opacity:1;transform:none}
-  }
-  @media print{
-    body{background:#fff}
-    .halaman{display:block;padding:0}
-    .samping{position:static;margin-bottom:24px}
-    nav,.aksi,.panah,.status{display:none}
-    section{padding:24px 0;break-inside:avoid}
-    .tunggu{opacity:1;transform:none}
-  }
+}
 </style>
 </head>
+
 <body>
 
 <div class="halaman">
 
   <aside class="samping">
+
     <div class="bingkai">
       <div class="foto" id="foto">
-        <img src="profile-zaskia.jpeg" alt="Foto Zaskia" onerror="document.getElementById('foto').classList.add('kosong')">
+        <img
+          src="profile-zaskia.jpeg"
+          alt="Foto Zaskia"
+          onerror="document.getElementById('foto').classList.add('kosong')"
+        >
         <div class="monogram" aria-hidden="true">Z</div>
       </div>
     </div>
+
     <div>
       <span class="status"><i></i>Terbuka untuk proyek baru</span>
+
       <nav aria-label="Navigasi bagian">
         <a href="#tentang" class="aktif">Tentang</a>
         <a href="#pengalaman">Pengalaman</a>
         <a href="#proyek">Proyek</a>
         <a href="#skill">Keahlian</a>
+        <a href="#pendidikan">Pendidikan</a>
         <a href="#kontak">Kontak</a>
       </nav>
+
       <div class="kontak-kecil">
         <a href="mailto:zaskia@email.com">zaskia@email.com</a>
         <a href="https://github.com/" target="_blank" rel="noopener">github.com/zaskia</a>
         <a href="https://linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/zaskia</a>
       </div>
     </div>
+
   </aside>
 
   <main>
+
     <header class="hero">
       <p class="salam">Halo, saya</p>
       <h1>Zaskia</h1>
       <p class="peran">Web Developer</p>
       <p class="pernyataan">Saya membangun situs yang cepat, rapi, dan nyaman dipakai.</p>
+
       <div class="aksi">
         <a class="btn utama" href="#kontak">Hubungi saya</a>
         <button class="btn garis" type="button" onclick="window.print()">Unduh CV (PDF)</button>
@@ -235,6 +585,7 @@
 
     <section id="pengalaman" class="tunggu">
       <h2>Pengalaman</h2>
+
       <div class="daftar">
         <div class="baris">
           <div class="waktu">2024 – Sekarang</div>
@@ -248,6 +599,7 @@
             </ul>
           </div>
         </div>
+
         <div class="baris">
           <div class="waktu">2022 – 2024</div>
           <div>
@@ -264,23 +616,32 @@
 
     <section id="proyek" class="tunggu">
       <h2>Proyek pilihan</h2>
+
       <div class="proyek">
         <a href="#" target="_blank" rel="noopener">
           <h3>Toko Online UMKM</h3>
           <p>Situs jualan dengan katalog produk, keranjang, dan pemesanan lewat WhatsApp.</p>
-          <div class="tag"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="tag">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
           <div class="panah" aria-hidden="true">→</div>
         </a>
+
         <a href="#" target="_blank" rel="noopener">
           <h3>Dashboard Admin</h3>
           <p>Panel untuk mengelola data dan melihat ringkasan dalam grafik.</p>
-          <div class="tag"><span>React</span><span>REST API</span><span>Chart</span></div>
+          <div class="tag">
+            <span>React</span><span>REST API</span><span>Chart</span>
+          </div>
           <div class="panah" aria-hidden="true">→</div>
         </a>
+
         <a href="#" target="_blank" rel="noopener">
           <h3>Landing Page Acara</h3>
           <p>Halaman pendaftaran acara dengan hitung mundur dan formulir yang mudah diisi.</p>
-          <div class="tag"><span>Tailwind</span><span>JavaScript</span></div>
+          <div class="tag">
+            <span>Tailwind</span><span>JavaScript</span>
+          </div>
           <div class="panah" aria-hidden="true">→</div>
         </a>
       </div>
@@ -288,24 +649,44 @@
 
     <section id="skill" class="tunggu">
       <h2>Keahlian</h2>
+
       <div class="skill">
         <div>
           <h3>Frontend</h3>
-          <ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>Desain responsif</li></ul>
+          <ul>
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Tailwind CSS</li>
+            <li>Desain responsif</li>
+          </ul>
         </div>
+
         <div>
           <h3>Backend</h3>
-          <ul><li>Node.js</li><li>PHP &amp; Laravel</li><li>MySQL</li><li>REST API</li></ul>
+          <ul>
+            <li>Node.js</li>
+            <li>PHP &amp; Laravel</li>
+            <li>MySQL</li>
+            <li>REST API</li>
+          </ul>
         </div>
+
         <div>
           <h3>Alat kerja</h3>
-          <ul><li>Git &amp; GitHub</li><li>Figma</li><li>VS Code</li><li>Optimasi kecepatan</li></ul>
+          <ul>
+            <li>Git &amp; GitHub</li>
+            <li>Figma</li>
+            <li>VS Code</li>
+            <li>Optimasi kecepatan</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section id="pendidikan" class="tunggu">
       <h2>Pendidikan</h2>
+
       <div class="daftar">
         <div class="baris">
           <div class="waktu">2019 – 2023</div>
@@ -323,26 +704,49 @@
       <a class="btn utama" href="mailto:zaskia@email.com">zaskia@email.com</a>
       <footer>© 2026 Zaskia</footer>
     </section>
+
   </main>
 </div>
 
 <script>
-  /* bagian muncul pelan saat discroll */
-  const tunggu = document.querySelectorAll('.tunggu');
-  const pengamat = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('tampil'); pengamat.unobserve(e.target); }
-  }), { threshold: .12 });
-  tunggu.forEach(el => pengamat.observe(el));
+/* Bagian muncul saat di-scroll */
+const tunggu = document.querySelectorAll('.tunggu');
 
-  /* menu menandai bagian yang sedang dibaca */
-  const tautan = [...document.querySelectorAll('nav a')];
-  const bagian = tautan.map(a => document.querySelector(a.getAttribute('href')));
-  const sorot = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) {
-      tautan.forEach(a => a.classList.toggle('aktif', a.getAttribute('href') === '#' + e.target.id));
+const pengamat = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('tampil');
+      pengamat.unobserve(e.target);
     }
-  }), { rootMargin: '-40% 0px -55% 0px' });
-  bagian.forEach(b => b && sorot.observe(b));
+  });
+}, {threshold:.12});
+
+tunggu.forEach(el => pengamat.observe(el));
+
+/* Menu menandai bagian yang sedang dibaca */
+const tautan = [...document.querySelectorAll('nav a')];
+
+const bagian = tautan.map(a =>
+  document.querySelector(a.getAttribute('href'))
+);
+
+const sorot = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(e.isIntersecting){
+      tautan.forEach(a => {
+        a.classList.toggle(
+          'aktif',
+          a.getAttribute('href') === '#' + e.target.id
+        );
+      });
+    }
+  });
+}, {rootMargin:'-40% 0px -55% 0px'});
+
+bagian.forEach(b => {
+  if(b) sorot.observe(b);
+});
 </script>
+
 </body>
 </html>
