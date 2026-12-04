@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radhitya Putra Candra — CV Teknik Komputer dan Jaringan</title>
+<style>
+:root{
+  --bp:#0c3a78; --bp2:#072a5a; --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.35);
+  --w:#f2f7ff; --mut:#a9c3ea; --y:#ffd166; --c:#6fe7ff;
+  --mono:'Courier New',Consolas,monospace;
+  --sans:'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--w);line-height:1.65;overflow-x:hidden;
+  background-color:var(--bp);
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  animation:drift 30s linear infinite}
+@keyframes drift{to{background-position:120px 120px,120px 120px,24px 24px,24px 24px}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0,transparent 30%,var(--bp2) 110%)}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+h1,h2,h3{font-family:var(--mono);line-height:1.1}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:30;background:rgba(7,42,90,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{font-family:var(--mono);font-weight:700;text-decoration:none;color:var(--y);letter-spacing:.08em;border:1px solid var(--y);padding:2px 12px;position:relative}
+.logo::before{content:"";position:absolute;left:-1px;top:-1px;width:8px;height:8px;background:var(--y);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.15}}
+nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap;font-family:var(--mono);font-size:.82rem}
+nav ul a{display:block;color:var(--mut);text-decoration:none;padding:5px 12px;border:1px solid transparent;transition:.2s}
+nav ul a:hover{color:var(--w);border-color:var(--c);box-shadow:0 0 14px rgba(111,231,255,.35)}
+
+/* HERO */
+.hero{padding:64px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+.rev{display:inline-flex;gap:14px;font-family:var(--mono);font-size:.78rem;color:var(--y);border:1px dashed var(--y);padding:4px 14px;margin-bottom:22px}
+.rev b{animation:blink 1.2s infinite}
+h1{font-size:clamp(2.5rem,7vw,5rem);text-transform:uppercase;letter-spacing:-.01em;font-weight:900}
+h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--w);animation:fillin 1.6s ease .5s forwards}
+h1 span+span{-webkit-text-stroke-color:var(--y);animation-name:fillin2;animation-delay:1s}
+@keyframes fillin{to{color:var(--w)}}
+@keyframes fillin2{to{color:var(--y)}}
+.typed{margin:24px 0 14px;font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.25rem);color:var(--c)}
+.typed span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:3px solid var(--c);width:0;animation:type 5s steps(30) .6s infinite alternate,caret .7s step-end infinite}
+@keyframes type{to{width:30ch}}
+@keyframes caret{50%{border-color:transparent}}
+.lead{max-width:54ch;color:var(--mut)}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-weight:700;font-size:.9rem;padding:12px 24px;border:2px solid var(--y);color:var(--y);position:relative;overflow:hidden;transition:.3s;z-index:0}
+.btn::before{content:"";position:absolute;inset:0;background:var(--y);transform:translateX(-101%);transition:.35s;z-index:-1}
+.btn:hover{color:var(--bp2)}
+.btn:hover::before{transform:none}
+.btn.alt{border-color:var(--w);color:var(--w)}
+.btn.alt::before{background:var(--w)}
+
+/* FOTO */
+.shotwrap{position:relative;max-width:340px;margin-inline:auto;width:100%}
+.shotwrap .ring{position:absolute;inset:-34px;border:2px dashed var(--line2);border-radius:50%;animation:spin 40s linear infinite}
+.shotwrap .ring.r2{inset:-60px;border-color:var(--line);animation-duration:60s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shot{position:relative;aspect-ratio:4/5;border:1px solid var(--line2);background:linear-gradient(160deg,#124a95,#0a2f66);display:grid;place-items:center;font:900 5rem var(--mono);color:transparent;-webkit-text-stroke:2px var(--mut);overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(transparent,rgba(111,231,255,.35),transparent);border-bottom:2px solid var(--c);animation:scan 3.6s ease-in-out infinite;z-index:2}
+@keyframes scan{to{top:100%}}
+.corner{position:absolute;width:26px;height:26px;border:3px solid var(--y);z-index:3;animation:pulse 2s ease-in-out infinite}
+.c1{left:-8px;top:-8px;border-right:0;border-bottom:0}.c2{right:-8px;top:-8px;border-left:0;border-bottom:0}
+.c3{left:-8px;bottom:-8px;border-right:0;border-top:0}.c4{right:-8px;bottom:-8px;border-left:0;border-top:0}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.cap{margin-top:16px;font-family:var(--mono);font-size:.78rem;color:var(--mut);display:flex;justify-content:space-between;border-top:1px solid var(--line2);padding-top:8px}
+.cap b{color:var(--y)}
+
+/* MARQUEE */
+.marquee{margin-top:60px;border-block:1px solid var(--line2);background:rgba(7,42,90,.6);overflow:hidden}
+.marquee div{display:flex;gap:46px;width:max-content;padding:12px 0;font-family:var(--mono);font-size:.95rem;color:var(--c);animation:slide 30s linear infinite}
+.marquee div span::before{content:"+ ";color:var(--y)}
+.marquee:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* SECTION */
+section{padding:84px 0 4px}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.sh h2{font-size:clamp(1.6rem,4vw,2.4rem);text-transform:uppercase;white-space:nowrap}
+.sh small{font-family:var(--mono);color:var(--y);font-size:.9rem;border:1px solid var(--y);padding:2px 10px}
+.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);min-width:30px}
+.sub{color:var(--mut);margin-bottom:28px;max-width:56ch}
+.card{position:relative;background:rgba(255,255,255,.05);border:1px solid var(--line2);padding:24px;transition:.3s;backdrop-filter:blur(2px)}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--y);transition:.3s}
+.card::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.card::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.card:hover{border-color:var(--c);transform:translateY(-5px);background:rgba(255,255,255,.09)}
+.card:hover::before,.card:hover::after{width:28px;height:28px}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.about p+p{margin-top:12px}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:.93rem}
+.facts div:last-child{border:0}
+.facts span{color:var(--mut);font-family:var(--mono);font-size:.82rem}
+.facts b{text-align:right;font-weight:600}
+
+/* SKILL */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px}
+.sk header{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.9rem;margin-bottom:8px;gap:8px}
+.sk header b{color:var(--y)}
+.rule{height:18px;border:1px solid var(--line2);position:relative;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 10%)}
+.rule i{position:absolute;left:0;top:3px;bottom:3px;width:var(--v);background:linear-gradient(90deg,rgba(255,209,102,.35),var(--y));animation:fill 1.8s cubic-bezier(.2,.8,.2,1) both}
+.rule i::after{content:"";position:absolute;right:-1px;top:-6px;bottom:-6px;width:3px;background:var(--c);box-shadow:0 0 10px var(--c)}
+@keyframes fill{from{width:0}}
+@supports (animation-timeline:view()){
+  .rule i{animation:fill 1s linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.cols h3{color:var(--y);font-size:1.1rem;margin-bottom:10px;text-transform:uppercase}
+.cols ul{list-style:none;color:var(--mut);font-size:.95rem}
+.cols li{padding:4px 0 4px 22px;position:relative}
+.cols li::before{content:"›";position:absolute;left:4px;color:var(--c);font-weight:700}
+
+/* DIAGRAM */
+.diag{padding:16px}
+.diag svg{width:100%;height:auto;display:block}
+.diag .d{fill:none;stroke:var(--w);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease forwards}
+.diag .n{fill:rgba(255,255,255,.06);stroke:var(--w);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease forwards}
+.diag .l{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:7 7;animation:flow 1.2s linear infinite}
+.diag text{font-family:var(--mono);font-size:13px;fill:var(--w);text-anchor:middle}
+.diag .ip{fill:var(--y);font-size:11px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.diag figcaption{font-family:var(--mono);font-size:.78rem;color:var(--mut);margin-top:6px;display:flex;justify-content:space-between}
+
+/* TIMELINE */
+.tl{position:relative;display:grid;gap:20px;padding-left:38px}
+.tl::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:0;border-left:2px dashed var(--c);animation:grow 2s ease both}
+@keyframes grow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.tl .card::before{display:none}
+.tl .card .dot{position:absolute;left:-37px;top:26px;width:16px;height:16px;border:2px solid var(--y);background:var(--bp);transform:rotate(45deg);animation:pulse 2.4s infinite}
+.tl time{font-family:var(--mono);color:var(--y);font-size:.85rem}
+.tl h3{margin:4px 0 6px;font-size:1.15rem}
+.tl p{color:var(--mut);font-size:.96rem}
+
+/* PROYEK */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj .sheet{font-family:var(--mono);font-size:.76rem;color:var(--c);letter-spacing:.1em;margin-bottom:10px;display:flex;justify-content:space-between}
+.proj h3{font-size:1.15rem;margin-bottom:8px}
+.proj p{color:var(--mut);font-size:.95rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips span{font-family:var(--mono);font-size:.76rem;border:1px solid var(--y);color:var(--y);padding:1px 10px}
+
+.cert{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cert .card{text-align:center}
+.cert .st{width:56px;height:56px;margin:0 auto 12px;border:2px solid var(--y);border-radius:50%;display:grid;place-items:center;color:var(--y);font-family:var(--mono);font-weight:700;animation:spin 14s linear infinite;border-style:dashed}
+.cert .st span{animation:spin 14s linear infinite reverse}
+.cert b{display:block;font-family:var(--mono)}
+.cert small{color:var(--mut)}
+
+/* KONTAK */
+.contact{margin-top:90px;border-top:2px solid var(--w);background:rgba(7,42,90,.8);padding:56px 0 26px}
+.contact h2{font-size:clamp(1.8rem,5vw,3.2rem);max-width:17ch;text-transform:uppercase;margin-bottom:26px}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--w)}
+.tb a,.tb div{padding:16px 18px;border-right:1px solid var(--line2);color:var(--w);text-decoration:none;transition:.25s;font-size:.95rem}
+.tb a:last-child,.tb div:last-child{border:0}
+.tb small{display:block;font-family:var(--mono);color:var(--y);font-size:.72rem;letter-spacing:.12em;margin-bottom:2px}
+.tb a:hover{background:var(--y);color:var(--bp2)}
+.tb a:hover small{color:var(--bp2)}
+.contact .foot{margin-top:30px;font-family:var(--mono);font-size:.8rem;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .skills,.cols,.proj,.cert,.tb{grid-template-columns:1fr}
+  .tb a,.tb div{border-right:0;border-bottom:1px solid var(--line2)}
+  .shotwrap .ring{display:none}
+  .sh h2{white-space:normal}
+  nav ul a{padding:4px 8px;font-size:.75rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 span{color:var(--w)}h1 span+span{color:var(--y)}
+  .typed span{width:auto;border:0}
+  .diag .d,.diag .n{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">R.P.C</a>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#diagram">Diagram</a></li>
+      <li><a href="#pendidikan">Pendidikan</a></li>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="rev"><span>DWG NO. TKJ-01</span><b>● REV. 2026</b></div>
+      <h1><span>Radhitya</span><span>Putra Candra</span></h1>
+      <p class="typed"><span>$ network_engineer --student</span></p>
+      <p class="lead">Siswa Teknik Komputer dan Jaringan yang suka merancang topologi, mengonfigurasi router dan server, serta menelusuri sumber masalah jaringan sampai tuntas.</p>
+      <div class="cta">
+        <a class="btn" href="#proyek">Lihat Proyek</a>
+        <a class="btn alt" href="#kontak">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="shotwrap">
+        <div class="ring r2"></div><div class="ring"></div>
+        <div class="shot">
+          RC
+          <img src="profile-radit.jpeg" alt="Foto Radhitya Putra Candra" onerror="this.style.display='none'">
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <div class="cap"><span>FIG.01 — FOTO PROFIL</span><b>SCAN OK ✓</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>MikroTik</span><span>Cisco Packet Tracer</span><span>Debian Server</span><span>Subnetting</span><span>VLAN</span><span>Wireshark</span><span>DNS &amp; DHCP</span><span>Fiber Optik</span><span>Crimping UTP</span><span>Firewall</span>
+      <span>MikroTik</span><span>Cisco Packet Tracer</span><span>Debian Server</span><span>Subnetting</span><span>VLAN</span><span>Wireshark</span><span>DNS &amp; DHCP</span><span>Fiber Optik</span><span>Crimping UTP</span><span>Firewall</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="tentang">
+    <div class="sh"><small>01</small><h2>Tentang Saya</h2></div>
+    <p class="sub">Jaringan yang andal berawal dari rancangan yang rapi dan konfigurasi yang teliti.</p>
+    <div class="about">
+      <div class="card">
+        <p>Halo, saya Radhitya Putra Candra, siswa jurusan Teknik Komputer dan Jaringan (TKJ). Saya terbiasa praktik langsung, mulai dari merakit PC, menginstal sistem operasi, sampai mengonfigurasi router dan server.</p>
+        <p>Saya teliti saat membaca topologi, sabar saat troubleshooting, dan senang bekerja dalam tim. Cita-cita saya menjadi network engineer yang mampu merancang dan mengelola infrastruktur jaringan yang aman dan stabil.</p>
+      </div>
+      <div class="card facts">
+        <div><span>JURUSAN</span><b>Teknik Komputer &amp; Jaringan</b></div>
+        <div><span>KELAS</span><b>XI TKJ</b></div>
+        <div><span>MINAT</span><b>Jaringan &amp; Keamanan</b></div>
+        <div><span>BAHASA</span><b>Indonesia, Inggris dasar</b></div>
+        <div><span>STATUS</span><b>Mencari tempat PKL</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keahlian">
+    <div class="sh"><small>02</small><h2>Keahlian TKJ</h2></div>
+    <p class="sub">Tingkat penguasaan berdasarkan praktik di sekolah dan latihan mandiri.</p>
+    <div class="skills">
+      <div class="sk"><header>Konfigurasi MikroTik <b>90%</b></header><div class="rule"><i style="--v:90%"></i></div></div>
+      <div class="sk"><header>Subnetting &amp; IP Addressing <b>88%</b></header><div class="rule"><i style="--v:88%"></i></div></div>
+      <div class="sk"><header>Cisco Packet Tracer <b>86%</b></header><div class="rule"><i style="--v:86%"></i></div></div>
+      <div class="sk"><header>Administrasi Linux Debian <b>82%</b></header><div class="rule"><i style="--v:82%"></i></div></div>
+      <div class="sk"><header>Troubleshooting Jaringan <b>87%</b></header><div class="rule"><i style="--v:87%"></i></div></div>
+      <div class="sk"><header>Perakitan &amp; Perawatan PC <b>93%</b></header><div class="rule"><i style="--v:93%"></i></div></div>
+      <div class="sk"><header>Kabel UTP &amp; Fiber Optik <b>84%</b></header><div class="rule"><i style="--v:84%"></i></div></div>
+      <div class="sk"><header>Keamanan Jaringan Dasar <b>77%</b></header><div class="rule"><i style="--v:77%"></i></div></div>
+    </div>
+
+    <div class="cols">
+      <div class="card"><h3>Jaringan</h3><ul><li>VLAN &amp; routing statis/dinamis</li><li>DHCP, DNS, NAT, firewall</li><li>Hotspot &amp; manajemen bandwidth</li></ul></div>
+      <div class="card"><h3>Sistem &amp; Server</h3><ul><li>Debian &amp; Windows Server</li><li>Web, FTP, dan mail server</li><li>Virtualisasi (VirtualBox/VMware)</li></ul></div>
+      <div class="card"><h3>Perangkat Keras</h3><ul><li>Merakit &amp; upgrade komputer</li><li>Crimping kabel straight &amp; cross</li><li>Instalasi access point &amp; CCTV dasar</li></ul></div>
+    </div>
+  </section>
+
+  <section id="diagram">
+    <div class="sh"><small>03</small><h2>Diagram Jaringan</h2></div>
+    <p class="sub">Contoh rancangan topologi yang pernah saya buat dan uji di laboratorium.</p>
+    <figure class="card diag">
+      <svg viewBox="0 0 760 270" role="img" aria-label="Diagram topologi jaringan dari internet ke router, switch, server, PC lab, dan access point">
+        <!-- garis data -->
+        <path class="l" d="M180 135H230"/>
+        <path class="l" d="M350 135H400"/>
+        <path class="l" d="M520 135C555 135 555 55 590 55"/>
+        <path class="l" d="M520 135H590"/>
+        <path class="l" d="M520 135C555 135 555 215 590 215"/>
+        <!-- node -->
+        <rect class="n" pathLength="1" x="60" y="110" width="120" height="50"/>
+        <rect class="n" pathLength="1" x="230" y="110" width="120" height="50"/>
+        <rect class="n" pathLength="1" x="400" y="110" width="120" height="50"/>
+        <rect class="n" pathLength="1" x="590" y="30" width="120" height="50"/>
+        <rect class="n" pathLength="1" x="590" y="110" width="120" height="50"/>
+        <rect class="n" pathLength="1" x="590" y="190" width="120" height="50"/>
+        <text x="120" y="140">Internet</text>
+        <text x="290" y="140">Router MikroTik</text>
+        <text x="460" y="140">Switch</text>
+        <text x="650" y="60">Server Debian</text>
+        <text x="650" y="140">PC Lab</text>
+        <text x="650" y="220">Access Point</text>
+        <text class="ip" x="120" y="180">ISP</text>
+        <text class="ip" x="290" y="180">192.168.1.1</text>
+        <text class="ip" x="460" y="180">VLAN 10 / 20</text>
+        <text class="ip" x="650" y="100">192.168.1.10</text>
+        <text class="ip" x="650" y="180">192.168.10.0/24</text>
+        <text class="ip" x="650" y="260">192.168.20.0/24</text>
+        <!-- paket -->
+        <circle r="5" fill="#ffd166"><animateMotion dur="1.6s" repeatCount="indefinite" path="M60 135H400"/></circle>
+        <circle r="5" fill="#6fe7ff"><animateMotion dur="1.4s" begin=".5s" repeatCount="indefinite" path="M520 135H590"/></circle>
+        <circle r="5" fill="#ffd166"><animateMotion dur="1.9s" begin=".9s" repeatCount="indefinite" path="M520 135C555 135 555 55 590 55"/></circle>
+        <circle r="5" fill="#6fe7ff"><animateMotion dur="2.1s" begin="1.2s" repeatCount="indefinite" path="M520 135C555 135 555 215 590 215"/></circle>
+      </svg>
+      <figcaption><span>FIG.02 — TOPOLOGI STAR DENGAN VLAN</span><span>SKALA 1:1</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="pendidikan">
+    <div class="sh"><small>04</small><h2>Pendidikan &amp; Pengalaman</h2></div>
+    <p class="sub">Perjalanan belajar dari dasar komputer sampai konfigurasi jaringan.</p>
+    <div class="tl">
+      <article class="card"><i class="dot"></i><time>2025 – SEKARANG</time><h3>SMK Jurusan Teknik Komputer dan Jaringan</h3><p>Kelas XI. Mempelajari administrasi infrastruktur jaringan, administrasi sistem jaringan, dan teknologi layanan jaringan.</p></article>
+      <article class="card"><i class="dot"></i><time>2025</time><h3>Praktik Laboratorium Jaringan</h3><p>Merancang topologi, mengatur alamat IP, dan menguji konektivitas antar perangkat di laboratorium sekolah.</p></article>
+      <article class="card"><i class="dot"></i><time>2024 – 2025</time><h3>SMK Kelas X</h3><p>Dasar-dasar TKJ: pengenalan perangkat keras, sistem operasi, dan jaringan komputer.</p></article>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <div class="sh"><small>05</small><h2>Proyek &amp; Praktik</h2></div>
+    <p class="sub">Beberapa hasil kerja yang pernah saya selesaikan.</p>
+    <div class="proj">
+      <div class="card"><div class="sheet"><span>SHEET 01</span><span>LAN</span></div><h3>Jaringan LAN Laboratorium</h3><p>Membangun jaringan lokal 20 PC dengan topologi star, switch terkelola, dan pembagian VLAN per kelompok.</p><div class="chips"><span>VLAN</span><span>Switch</span><span>UTP</span></div></div>
+      <div class="card"><div class="sheet"><span>SHEET 02</span><span>ROUTER</span></div><h3>Router MikroTik Hotspot</h3><p>Mengatur DHCP, NAT, hotspot login, dan limit bandwidth agar pemakaian internet merata.</p><div class="chips"><span>MikroTik</span><span>Hotspot</span><span>Queue</span></div></div>
+      <div class="card"><div class="sheet"><span>SHEET 03</span><span>SERVER</span></div><h3>Web Server Debian</h3><p>Memasang Apache, DNS, dan FTP di Debian sehingga situs dapat diakses lewat nama domain lokal.</p><div class="chips"><span>Debian</span><span>Apache</span><span>DNS</span></div></div>
+    </div>
+  </section>
+
+  <section id="sertifikat">
+    <div class="sh"><small>06</small><h2>Sertifikat &amp; Pelatihan</h2></div>
+    <p class="sub">Bukti belajar yang terus bertambah.</p>
+    <div class="cert">
+      <div class="card"><div class="st"><span>01</span></div><b>Dasar Jaringan Komputer</b><small>Pelatihan sekolah</small></div>
+      <div class="card"><div class="st"><span>02</span></div><b>MikroTik Basic</b><small>Pelatihan mandiri</small></div>
+      <div class="card"><div class="st"><span>03</span></div><b>Cisco Networking Basics</b><small>Kursus daring</small></div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="kontak">
+  <div class="wrap">
+    <h2>Mari terhubung dan rancang jaringan bersama.</h2>
+    <div class="tb">
+      <a href="mailto:radhitya.putra@email.com"><small>EMAIL</small>radhitya.putra@email.com</a>
+      <a href="https://wa.me/6281234567890"><small>WHATSAPP</small>0812-3456-7890</a>
+      <div><small>STATUS</small>Terbuka untuk PKL / Magang</div>
+    </div>
+    <div class="foot"><span>© 2026 Radhitya Putra Candra</span><span>CV TEKNIK KOMPUTER DAN JARINGAN · <a href="#top" style="color:var(--y)">KEMBALI KE ATAS ↑</a></span></div>
+  </div>
+</footer>
+
+</body>
+</html>
